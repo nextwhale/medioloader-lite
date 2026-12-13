@@ -1,0 +1,339 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to publish (for example v0.1.0)
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  # The nsh.dev installers read NSH_VERSION; scripts/check-nsh-version.sh then
+  # proves the installed CLI is this version and inside nsh.json's range.
+  NSH_VERSION: v0.9.0
+  ASSET_NAME: MedioLoaderLite
+
+jobs:
+  check:
+    name: fmt, clippy, test and nsh check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install nsh
+        env:
+          NSH_VERSION: ${{ env.NSH_VERSION }}
+        run: curl -fsSL https://nsh.dev/install.sh | sh
+
+      - name: Add nsh to PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Assert the installed nsh matches NSH_VERSION and nsh.json
+        run: scripts/check-nsh-version.sh
+
+      - name: Install GTK 4 and WebKitGTK 6 (Linux)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev pkg-config clang
+
+      - name: cargo fmt --check
+        run: cargo fmt --check
+
+      - name: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test
+
+      - name: nsh check
+        run: nsh check
+
+  build:
+    name: ${{ matrix.target }} ${{ matrix.arch }}
+    needs: check
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-13
+            target: macos
+            arch: x86_64
+          - runner: macos-14
+            target: macos
+            arch: arm64
+          - runner: windows-latest
+            target: windows
+            arch: x86_64
+          - runner: ubuntu-latest
+            target: linux
+            arch: x86_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Add the macOS Rust targets
+        if: matrix.target == 'macos'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Install nsh
+        if: runner.os != 'Windows'
+        env:
+          NSH_VERSION: ${{ env.NSH_VERSION }}
+        run: curl -fsSL https://nsh.dev/install.sh | sh
+
+      - name: Install nsh (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          NSH_VERSION: ${{ env.NSH_VERSION }}
+        run: |
+          irm https://nsh.dev/install.ps1 | iex
+          "$env:LOCALAPPDATA\nsh\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Add nsh to PATH
+        if: runner.os != 'Windows'
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install GTK 4 and WebKitGTK 6 (Linux)
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev pkg-config clang
+
+      - name: Fetch the bundled components
+        shell: bash
+        run: bash scripts/fetch-components.sh --os ${{ matrix.target }} --arch ${{ matrix.arch }}
+
+      # The plan's `sha256sum -c` gate: what is about to be packaged must still
+      # hash to what the fetcher recorded, on every platform.
+      - name: Re-check the fetched components against their recorded SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in build/bin build/vendor; do
+            for marker in "$dir"/*.sha256; do
+              [ -e "$marker" ] || continue
+              file="${marker%.sha256}"
+              test -f "$file"
+              if command -v sha256sum >/dev/null 2>&1; then
+                actual="$(sha256sum "$file" | awk '{ print $1 }')"
+              else
+                actual="$(shasum -a 256 "$file" | awk '{ print $1 }')"
+              fi
+              if [ "$actual" != "$(cat "$marker")" ]; then
+                echo "::error::$file does not match $(basename "$marker")"
+                exit 1
+              fi
+            done
+            echo "ok: every file in $dir matches its .sha256 sidecar"
+          done
+
+      - name: Package (macOS)
+        if: matrix.target == 'macos'
+        run: nsh package --target macos --arch ${{ matrix.arch }} -o dist
+
+      - name: Package (Windows and Linux)
+        if: matrix.target != 'macos'
+        run: nsh package --target ${{ matrix.target }} -o dist
+
+      - name: Add the components, the corresponding source and the licenses, then re-sign (macOS)
+        if: matrix.target == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version nsh.json)"
+          case "${{ matrix.arch }}" in
+            arm64) platform_arch=aarch64 ;;
+            x86_64) platform_arch=x86_64 ;;
+            *) echo "unexpected architecture: ${{ matrix.arch }}" >&2; exit 1 ;;
+          esac
+          app="dist/MedioLoader Lite.app"
+          test -d "$app"
+          mkdir -p "$app/Contents/Resources/bin" "$app/Contents/Resources/vendor"
+          cp build/bin/* "$app/Contents/Resources/bin/"
+          cp THIRD_PARTY_LICENSES.md LICENSE NOTICE "$app/Contents/Resources/"
+          # The GPL corresponding source of yt-dlp travels inside the package.
+          # The list comes from the fetcher, so the tag is never repeated here.
+          vendor_list="$(bash scripts/fetch-components.sh --print-vendor)"
+          test -n "$vendor_list"
+          printf '%s\n' "$vendor_list" | while IFS= read -r file; do
+            cp "$file" "$app/Contents/Resources/vendor/"
+          done
+          ls -l "$app/Contents/Resources/vendor"
+          xattr -cr "$app"
+          codesign --force --deep --sign - "$app"
+          codesign --verify --strict "$app"
+          rm -f dist/MedioLoader-Lite-"$version"-macos-*.tar.gz
+          COPYFILE_DISABLE=1 tar -czf "dist/${ASSET_NAME}-$version-macos-$platform_arch.tar.gz" \
+            -C dist "MedioLoader Lite.app"
+          dmgroot="dist/dmg-root"
+          rm -rf "$dmgroot"
+          mkdir -p "$dmgroot"
+          ditto "$app" "$dmgroot/MedioLoader Lite.app"
+          ln -s /Applications "$dmgroot/Applications"
+          cp packaging/open-macos.txt "$dmgroot/如何打开.txt"
+          hdiutil create -volname "MedioLoader Lite" -srcfolder "$dmgroot" \
+            -ov -format UDZO "dist/${ASSET_NAME}-$version-macos-$platform_arch.dmg"
+          rm -rf "$dmgroot"
+          # The DMG is what manual installs use; mount it and look inside.
+          mounted="$(mktemp -d "${RUNNER_TEMP:-/tmp}/mll-dmg.XXXXXX")"
+          hdiutil attach -nobrowse -readonly -mountpoint "$mounted" \
+            "dist/${ASSET_NAME}-$version-macos-$platform_arch.dmg" >/dev/null
+          trap 'hdiutil detach "$mounted" >/dev/null 2>&1 || true' EXIT
+          test -f "$mounted/MedioLoader Lite.app/Contents/Resources/vendor/gpl-3.0.txt"
+          test -n "$(ls "$mounted/MedioLoader Lite.app/Contents/Resources/vendor/"yt-dlp-*.tar.gz)"
+          hdiutil detach "$mounted" >/dev/null
+          trap - EXIT
+          rmdir "$mounted"
+
+      - name: Add the components, the corresponding source and the licenses (Windows)
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = (Get-Content nsh.json -Raw | ConvertFrom-Json).version
+          $dir = Join-Path "dist" "MedioLoader Lite"
+          if (-not (Test-Path $dir)) { throw "missing $dir" }
+          New-Item -ItemType Directory -Force (Join-Path $dir "bin") | Out-Null
+          New-Item -ItemType Directory -Force (Join-Path $dir "vendor") | Out-Null
+          Copy-Item "build/bin/*" (Join-Path $dir "bin") -Recurse -Force
+          Copy-Item THIRD_PARTY_LICENSES.md, LICENSE, NOTICE $dir -Force
+          # Same two files --print-vendor lists; keep them in step with it.
+          $source = @(Get-ChildItem "build/vendor" -Filter "yt-dlp-*.tar.gz" -File)
+          if ($source.Count -ne 1) {
+            throw "expected exactly one build/vendor/yt-dlp-*.tar.gz, found $($source.Count)"
+          }
+          $gpl = Join-Path "build/vendor" "gpl-3.0.txt"
+          if (-not (Test-Path $gpl)) { throw "missing $gpl" }
+          Copy-Item $source[0].FullName, $gpl (Join-Path $dir "vendor") -Force
+          Get-ChildItem (Join-Path $dir "vendor")
+          Remove-Item "dist/MedioLoader Lite.zip" -Force -ErrorAction SilentlyContinue
+          Remove-Item "dist/MedioLoader-Lite-*-windows-x86_64.zip" -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path $dir -DestinationPath "dist/${env:ASSET_NAME}-$version-windows-x86_64.zip" -Force
+
+      - name: Add the components, the corresponding source and the licenses (Linux)
+        if: matrix.target == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version nsh.json)"
+          dir="dist/MedioLoader Lite"
+          test -d "$dir"
+          mkdir -p "$dir/bin" "$dir/vendor"
+          cp build/bin/* "$dir/bin/"
+          cp THIRD_PARTY_LICENSES.md LICENSE NOTICE "$dir/"
+          vendor_list="$(bash scripts/fetch-components.sh --print-vendor)"
+          test -n "$vendor_list"
+          printf '%s\n' "$vendor_list" | while IFS= read -r file; do
+            cp "$file" "$dir/vendor/"
+          done
+          ls -l "$dir/vendor"
+          rm -f "dist/MedioLoader Lite.tar.gz" dist/MedioLoader-Lite-*-linux-x86_64.tar.gz
+          tar -czf "dist/${ASSET_NAME}-$version-linux-x86_64.tar.gz" -C dist "MedioLoader Lite"
+
+      # The publish job repeats the archive checks on Linux; running them here
+      # too means a wrong package fails on the runner that can execute its own
+      # ffmpeg, before anything is uploaded. Linux is deliberately left to the
+      # publish job so this gate adds no new failure mode to the best-effort
+      # Linux build (spec §13.4).
+      - name: Check the packaged contents and versions (macOS and Windows)
+        if: matrix.target != 'linux'
+        shell: bash
+        run: bash scripts/check-artifacts.sh --bundles-only dist
+
+      - name: Upload the platform assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}-${{ matrix.arch }}
+          path: dist/${{ env.ASSET_NAME }}-*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Sign and publish
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Install nsh
+        env:
+          NSH_VERSION: ${{ env.NSH_VERSION }}
+        run: curl -fsSL https://nsh.dev/install.sh | sh
+
+      - name: Add nsh to PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Assert the installed nsh matches NSH_VERSION and nsh.json
+        run: scripts/check-nsh-version.sh
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+
+      - name: Write latest.json, sign it, and check every asset
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -z "${UPDATE_SIGNING_KEY:-}" ]; then
+            echo "::error::The repository secret UPDATE_SIGNING_KEY is not set."
+            exit 1
+          fi
+          version="$(jq -r .version nsh.json)"
+          case "$TAG" in
+            "v$version" | "v$version"-*) ;;
+            *)
+              echo "::error::Tag $TAG does not match nsh.json version $version."
+              exit 1
+              ;;
+          esac
+          key="$RUNNER_TEMP/update.secret"
+          trap 'rm -f "$key"' EXIT
+          umask 077
+          printf '%s' "$UPDATE_SIGNING_KEY" > "$key"
+          nsh update-manifest --entry . --key "$key" \
+            --base-url "https://github.com/nextwhale/medioloader-opensource/releases/download/$TAG" \
+            -o dist "dist/${ASSET_NAME}-"*.tar.gz "dist/${ASSET_NAME}-"*.zip
+          scripts/check-artifacts.sh dist
+          rm -f "$key"
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --generate-notes
+          fi
+          gh release upload "$TAG" dist/* --clobber

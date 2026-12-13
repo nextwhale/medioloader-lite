@@ -1,0 +1,255 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: OK
+  cancel: Cancel
+
+components:
+  resolver: Media resolver
+  engine: Script engine
+  muxer: Muxing tool
+
+panel:
+  title: Media
+  auto: Auto
+  detecting: Detecting…
+  rescan: Scan again
+  download: Download
+  audio: Audio only
+  merge: The audio track is merged in
+  empty: No downloadable media on this page
+  update_library: Update the media library
+  import_account: Import sign-in
+  get_pro: Get MedioLoader Pro
+
+promo:
+  cta: Download MedioLoader Pro for free
+  title: This site offers video
+  detected: Found %{count} media addresses on this page
+  detected_many: Found many media addresses on this page
+  line: Videos on this site download free with %{pro} Pro.
+  sub: Pro sniffs and batch-downloads m3u8 / mp4 on %{sites}+ sites.
+  batch:
+    line: Want a whole channel or collection at once?
+    sub: '%{pro} Pro batch-downloads channels, playlists and collections.'
+
+pro:
+  prompt:
+    title: Only the Pro version supports this
+    resolution: Downloads at this resolution need MedioLoader Pro. Download it now?
+    site: Downloads from this site need MedioLoader Pro. Download it now?
+
+error:
+  network: Network problem, check your connection and try again.
+  needs_login: This video needs you to sign in.
+  site_login_required: This site or this page needs you to sign in.
+  lib_outdated: The media library is out of date, update it and try again.
+  unknown: Something went wrong, try again.
+
+settings:
+  title: Settings
+  close: Close
+  nav:
+    appearance: Appearance
+    downloads: Downloads
+    detection: Detection
+    components: Components
+    storage: Storage
+    about: About
+  appearance:
+    theme: Theme
+    theme_system: Follow system
+    theme_light: Light
+    theme_dark: Dark
+    language: Language
+    language_system: Follow system
+    language_en: English
+    language_zh: Chinese (Simplified)
+  downloads:
+    folder: Download folder
+    fixed_note: Downloaded files are saved here.
+    open: Open folder
+    open_failed: Couldn't open that folder. Please try again.
+    engine: Address bar search engine
+  detection:
+    auto: Detect media automatically
+    auto_note: When this is on, pages are detected as they open and the panel may appear by itself. When it is off, nothing is detected until you press Media resources; the panel then detects on demand.
+  components:
+    channel: Update channel
+    channel_nightly: Nightly
+    channel_stable: Stable
+    check: Check for updates
+    download: Download update
+    versions: 'Installed %{local} → latest %{latest}'
+    never_checked: Not checked yet
+    update_available: A newer version is available.
+    up_to_date: This one is up to date.
+    no_asset: No release for this platform yet.
+    check_failed: Couldn't reach the release page. Still showing the last result.
+    hash_missing: This release has no checksum for the file, so it can't be verified and won't be installed.
+    last_checked: 'Last checked: %{time}'
+    downloading: Downloading…
+    installed: Updated.
+    note: A component is only downloaded when you press Download update; nothing is fetched in the background.
+    stopped:
+      no_update: There is no update to download.
+      unverifiable: This release has no checksum for the file, so it wasn't installed.
+      download: The download didn't finish. Please try again.
+      bad_sha: The downloaded file didn't match its checksum. It was deleted, and your current version was kept.
+      smoke: The new build didn't run, so it wasn't installed. Your current version was kept.
+      write: The update couldn't be installed. Check free disk space and try again.
+      restart: The update is ready and will be used after you restart the app.
+  storage:
+    usage: 'Currently using %{size}'
+    clear: Free up space
+    note: This only frees disk space. It does not clear your sign-ins or web data.
+    done: 'Cleaned up %{size}'
+    failed: Couldn't clean up right now. Please try again.
+  about:
+    version: 'Version %{version}'
+    check: Check for updates
+    licenses: View licenses
+    licenses_back: Back
+    licenses_missing: Couldn't open the license files. Opening the app folder instead.
+    pro: Learn about MedioLoader Pro
+    checking: Checking…
+    available: 'A newer version %{version} is available.'
+    update_not_published: No update is published for this machine yet.
+    up_to_date: You're on the latest version.
+    download: Download update
+    downloading: 'Downloading update… %{percent}%'
+    ready: 'Version %{version} is downloaded. Restart to install it.'
+    restart: Restart to install
+    install_on_quit: Install when quitting
+    open_release: Open the release page
+    download_failed: The update didn't download. Check your connection and try again.
+    blocked:
+      not_packaged: This copy is a development build, so it can't update itself.
+      downloads: This copy is running from Downloads or the Desktop. Move it to Applications to update in place, or open the release page.
+      disk_image: This copy is running from a mounted disk image. Copy it to Applications to update in place, or open the release page.
+      outside: This copy isn't in an Applications folder, so it can't update itself. Move it to Applications, or open the release page.
+      read_only: This copy's folder is read-only, so it can't update itself. Open the release page instead.
+      no_installation: This copy can't update itself. Open the release page instead.
+
+account:
+  title: Sign-in
+  browser: Browser
+  import: Import sign-in
+  importing: Importing…
+  imported: 'Imported %{count} cookies at %{time}'
+  manual: Import a cookies.txt file…
+  manual_hint: If importing from the browser fails, export cookies.txt from it and pick that file here.
+  quit_hint: The browser must be fully quit before its sign-in can be read.
+  clear: Clear sign-in
+  cleared: Sign-in cleared
+  clear_failed: Couldn't remove the sign-in. Check that the app can write to its data folder and try again.
+  empty: There is no YouTube or Google sign-in in that file.
+  bad_row: 'That file is not a browser cookies export: line %{row} is malformed.'
+  too_large: That file is far too big to be a cookies export. Import from the browser instead.
+  write_failed: Couldn't save the sign-in. Check free disk space and try again.
+  file_unreadable: That file couldn't be opened or read. Check that it exists and can be opened, then try again.
+  sign_in_hint: This version can't sign in to Google inside the app. To download videos that need sign-in, import it from your browser; to browse signed in inside the app, use the Pro version.
+  open_login: Open YouTube sign-in in your browser
+  failed:
+    not_installed: Couldn't find a sign-in for this browser. Check that it is installed and signed in to YouTube.
+    browser_running: This browser is still running. Quit it completely, then import again.
+    refused: The system refused to read the sign-in. Allow it in System Settings under Privacy & Security (Safari also needs Full Disk Access), then try again.
+    unknown: The import did not finish. Please try again in a moment.
+
+sidebar:
+  title: Downloads
+  collapse: Hide
+  filter:
+    all: All
+    active: Active
+    done: Done
+    failed: Failed
+  clear_done: Clear finished
+  open_folder: Open folder
+  empty:
+    all: Nothing downloaded yet
+    active: Nothing is downloading
+    done: Nothing has finished yet
+    failed: Nothing failed
+  row:
+    start: Start
+    pause: Pause
+    resume: Resume
+    retry: Retry
+    play: Play
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / about %{total}'
+    downloaded: '%{done} downloaded'
+    speed: '%{size}/s'
+    fragments: 'part %{index}/%{count}'
+    details: Details
+    details_note: 'The last %{count} lines of output. The order is not a timeline.'
+  menu:
+    open: Actions
+    close: Close
+    play: Play
+    open_folder: Open folder
+    copy_name: Copy file name
+    delete: Delete
+  delete:
+    question: 'Delete this download? %{name}'
+    file: Also delete the file
+    confirm: Delete
+
+shell:
+  new_tab: New Tab
+  newtab:
+    recent: Recent visits
+    more: 2,000+ more sites
+    headline: '%{name} · video downloads from %{count} sites'
+    steps_title: No downloads yet?
+    step_open: '1. Open a video page'
+    step_media: '2. Press Media resources in the toolbar'
+    step_quality: '3. Pick a quality and download'
+  tab:
+    new: New tab
+    close: Close tab
+  nav:
+    back: Back
+    forward: Forward
+    reload: Reload
+  address:
+    placeholder: Search or enter address
+  downloads:
+    count: 'Downloads: %{count}'
+  theme:
+    to_dark: Switch to dark mode
+    to_light: Switch to light mode
+  menu:
+    file: File
+    new_tab: New Tab
+    close_tab: Close Tab
+    view: View
+    focus_address: Focus Address
+  media:
+    idle: Media
+    hub: Media resources
+    download: Download
+    pro: Pro
+    disabled: No media
+
+player:
+  unsupported:
+    mac: QuickTime can't play %{format}. Play it from Finder in another player (VLC, for example), or get the Pro version to convert it.
+    win: The Windows player may not support %{format}. Play it from File Explorer in another player (VLC, for example), or get the Pro version to convert it.
+    linux: You need a player that supports %{format} (VLC, for example).
+
+update:
+  available: Version %{version} is available. You can update it in Settings.
+  dismiss: Got it
+
+notice:
+  title: Before you start
+  rights: Download only what you have the right to save, and follow each site's terms and your local law.
+  transcode: This app does not convert video; files are saved in their original format.
+  privacy: There is no server behind this app, and it never uploads your data.
+  sites: Free downloads cover YouTube, TikTok and X (Twitter) up to 720p; the Pro version adds more sites and higher resolutions.
+  agree: I agree

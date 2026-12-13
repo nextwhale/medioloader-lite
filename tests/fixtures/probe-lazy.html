@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+
+  Probe fixture E: an MSE player that mounts its MediaSource **after** the page
+  has loaded — the "user pressed play" case (plan Task 12 review, item 4).
+
+  This is the shape a snapshot-on-load misses. The manifest is fetched while the
+  page is still parsing, `load` fires, and everything after that is `.m4s`
+  fragments: no new candidate URL ever appears, so a probe that only reports when
+  it sees a candidate posts one snapshot with `hasBlob: false` and never another
+  one. The fixture is here because that is exactly what a lazy player does on a
+  site this app has never heard of.
+
+  The stream is attached through `video.srcObject` rather than a `blob:` URL, so
+  there is no URL to find in the element scan either: the signal is the
+  MediaSource itself, seen where it is used.
+
+  Hosts are RFC 2606 reserved, so no request reaches a real site.
+
+  Measured by `scripts/probe-parity.mjs`: a snapshot is posted after the attach,
+  and it is the one that says `hasBlob: true`.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lazy Example — Press Play</title>
+  </head>
+  <body>
+    <div id="stage">
+      <video id="v" playsinline controls poster="https://img.example.com/p/7.jpg"></video>
+      <button id="play">Play</button>
+    </div>
+    <script>
+      // While parsing: the manifest, and nothing else.
+      fetch('https://streams.example.org/7/manifest.mpd?sig=7');
+    </script>
+    <script>
+      // The click, minutes after the page settled: a MediaSource attached to the
+      // element, and the `loadedmetadata` a real player fires when it has data.
+      // No new URL is requested, so nothing in the timeline moves and the only
+      // signal is the attach itself.
+      // (A real page binds this to #play; the probe harness has no pointer and
+      // calls the same function, so the scenario is the same one.)
+      window.__pressPlay = () => {
+        const media = new MediaSource();
+        const video = document.getElementById('v');
+        video.srcObject = media;
+        video.dispatchEvent(new Event('loadedmetadata'));
+      };
+    </script>
+  </body>
+</html>

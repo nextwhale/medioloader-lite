@@ -1,0 +1,12 @@
+# Cargo 短命令（在本目录及子目录下生效）
+# 别名只是"少打字"，不改变构建行为，也不影响 CI。
+[alias]
+r = "run"
+b = "build"
+c = "check"
+t = "test"
+tl = "test --lib"
+one = ["test", "--lib", "--"]           # cargo one account::
+l = ["clippy", "--all-targets"]         # cargo l
+f = "fmt"
+fcheck = ["fmt", "--", "--check"]       # -- 之后的参数交给 rustfmt（edition 取自 Cargo.toml）

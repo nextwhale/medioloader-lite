@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+
+  Probe fixture A: a streaming site's watch page (spec §8.1.2, plan Task 12
+  Step 3). An hls.js-shaped player on a site that is not in the §7.1
+  whitelist: an MSE blob for the element, one master manifest fetched twice
+  with a refreshed signing token, forty-odd `.ts` segments, an ad spot, and
+  the next episode's manifest preloaded.
+
+  Every host is RFC 2606 reserved (`example.com` / `example.net` /
+  `example.org`), so nothing here reaches a real site: the requests fail and
+  the probe still sees them, because it records candidates when the page
+  *asks* for a URL rather than when the response lands.
+
+  Measured `streams`: 4 — the MSE blob, the master manifest, the ad spot and
+  the preloaded next episode. The number is asserted in `src/pageprobe.rs`
+  and produced for real by `scripts/probe-parity.mjs`.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>VOD Example — Movie 42</title>
+    <link rel="stylesheet" href="https://static.example.com/app.css" />
+    <link rel="icon" href="https://static.example.com/favicon.png" />
+    <meta property="og:image" content="https://img.example.com/p/42.jpg" />
+  </head>
+  <body>
+    <h1>Movie 42</h1>
+    <video id="player" poster="https://img.example.com/p/42.jpg" playsinline controls></video>
+    <video class="ad" src="https://ads.example.com/spots/15s.mp4" muted preload="metadata"></video>
+    <img src="https://img.example.com/banner/next.jpg" alt="next" />
+    <script src="https://static.example.com/hls.min.js"></script>
+    <script>
+      // The player attaches a MediaSource and gives the element its blob URL.
+      const ms = new MediaSource();
+      const player = document.getElementById('player');
+      player.src = URL.createObjectURL(ms);
+
+      // One title, fetched twice: the token rotates, the stream does not.
+      const MASTER = 'https://vod.example.com/hls/movie-42/master.m3u8';
+      fetch(MASTER + '?token=a1b2');
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', MASTER + '?token=c3d4');
+      xhr.send();
+
+      // 40 segments for the same title. `.ts` is not on the whitelist: a
+      // player that counted these would report 200 videos for one movie.
+      const SEGMENTS = 'https://vod.example.com/hls/movie-42/seg-';
+      for (let i = 1; i <= 40; i++) {
+        const s = new XMLHttpRequest();
+        s.open('GET', SEGMENTS + String(i).padStart(4, '0') + '.ts?sig=' + i);
+        s.send();
+      }
+
+      // The next episode, preloaded, plus the page's own non-media traffic.
+      fetch('https://vod.example.com/hls/movie-77/master.m3u8');
+      fetch('https://api.example.com/v1/recommendations?for=42');
+      new Image().src = 'https://img.example.com/pixel.gif';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+# Netscape HTTP Cookie File
+
+.youtube.com	TRUE	/	FALSE	1893456000	CONSENT	demo
+.youtube.com	TRUE	/	FALSE	1893456000	TOOFEW

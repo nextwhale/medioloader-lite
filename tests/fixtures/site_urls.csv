@@ -1,0 +1,90 @@
+# Acceptance cases for sites::classify (plan Task 4; spec §7.1, §8.1).
+# Every row is one case; the test reads this table, so adding a URL shape
+# means editing this file only. expect_site "none" means classify returns
+# None (whitelisted-but-not-downloadable pages included). URL forms that
+# are lists only feed the A-type promo card, never the download panel.
+# The four pro sites (instagram, twitch, vimeo, reddit) are recognised by
+# site_for_url but classify as "none" for every shape: they are the B
+# card's subject, not the download panel's.
+url, expect_site, expect_kind
+https://www.youtube.com/watch?v=dQw, youtube, single
+https://youtu.be/dQw4w9WgXcQ, youtube, single
+https://youtu.be/watch, youtube, none
+https://www.youtube.com/shorts/abc, youtube, single
+https://www.youtube.com/embed/abc, youtube, single
+https://www.youtube.com/embed/videoseries?list=PL1, youtube, none
+https://www.youtube.com/live/abc, youtube, none
+https://www.youtube.com/v/abc, youtube, single
+https://music.youtube.com/watch?v=abc, youtube, single
+https://m.youtube.com/watch?v=abc, youtube, single
+https://www.youtube.com/watch?v=abc&list=PL1, youtube, single
+https://www.youtube.com/@channel/videos, youtube, list
+https://www.youtube.com/channel/UCabc/videos, youtube, list
+https://www.youtube.com/c/somebody/videos, youtube, list
+https://www.youtube.com/@channel, youtube, none
+https://www.youtube.com/channel/UCabc, youtube, none
+https://www.youtube.com/channel/UCabc/videos/more, youtube, none
+https://www.youtube.com/playlist?list=PL1, youtube, none
+https://music.youtube.com/playlist?list=PL1, youtube, none
+https://www.youtube.com/, youtube, none
+https://www.youtube.com/view_play_list?p=PL1, youtube, none
+https://www.tiktok.com/@u/video/7312345678901, tiktok, single
+https://www.tiktok.com/share/video/7312345678901, tiktok, single
+https://www.tiktok.com/@user, tiktok, list
+https://www.tiktok.com/tag/cats, tiktok, none
+https://www.tiktok.com/video/7312345678901, tiktok, none
+https://www.tiktok.com/v/7312345678901, tiktok, single
+https://www.tiktok.com/@u/photo/7312345678901, tiktok, none
+https://x.com/foo/status/1789999999999999999, twitter, single
+https://twitter.com/foo, twitter, list
+https://x.com/foo/status/1789999999999999999/video/1, twitter, single
+https://mobile.twitter.com/foo/status/1789999999999999999, twitter, single
+https://x.com/i/web/status/1789999999999999999, twitter, single
+https://x.com/foo/bar/status/1789999999999999999, twitter, none
+https://x.com/home, twitter, none
+https://x.com/i/lists/1234567890, twitter, none
+https://x.com/i/broadcasts/1aBcDeFgHijkl, twitter, none
+https://www.instagram.com/reel/CabcDEF/, instagram, none
+https://www.instagram.com/reels/Cabc/, instagram, none
+https://www.instagram.com/tv/CabcDEF/, instagram, none
+https://www.instagram.com/p/CabcDEF/, instagram, none
+https://www.instagram.com/someuser/, instagram, none
+https://www.instagram.com/reels/audio/123456789/, instagram, none
+https://www.instagram.com/explore/tags/cats/, instagram, none
+https://www.instagram.com/stories/someuser/1234567890/, instagram, none
+https://www.twitch.tv/videos/1234567890, twitch, none
+https://www.twitch.tv/foo/clip/Abc-123, twitch, none
+https://clips.twitch.tv/Abc-123, twitch, none
+https://www.twitch.tv/clip/Abc-123, twitch, none
+https://www.twitch.tv/videos, twitch, none
+https://www.twitch.tv/videos/abc, twitch, none
+https://www.twitch.tv/foo, twitch, none
+https://www.twitch.tv/foo/videos, twitch, none
+https://www.twitch.tv/collections/abc, twitch, none
+https://vimeo.com/76979871, vimeo, none
+https://vimeo.com/album/12345, vimeo, none
+https://vimeo.com/showcase/2632481, vimeo, none
+https://vimeo.com/staff/76979871, vimeo, none
+https://vimeo.com/channels/staffpicks/76979871, vimeo, none
+https://vimeo.com/channels/staffpicks, vimeo, none
+https://vimeo.com/channels/251356, vimeo, none
+https://vimeo.com/groups/123, vimeo, none
+https://vimeo.com/groups/staffpicks, vimeo, none
+https://vimeo.com/groups/staffpicks/videos/123456, vimeo, none
+https://vimeo.com/album/12345/embed, vimeo, none
+https://vimeo.com/staffuser, vimeo, none
+https://vimeo.com/staffuser/videos, vimeo, none
+https://vimeo.com/staffuser/likes, vimeo, none
+https://vimeo.com/watchlater, vimeo, none
+https://vimeo.com/ondemand/thelastcolony/150274832, vimeo, none
+https://www.reddit.com/r/sub/comments/1ab/name/, reddit, none
+https://www.reddit.com/comments/1ab, reddit, none
+https://old.reddit.com/r/sub/comments/1ab/name/?context=1, reddit, none
+https://www.reddit.com/r/rust/, reddit, none
+https://github.com/longbridge/nsh, none, none
+https://www.google.com/search?q=mp4, none, none
+https://www.youtube.com/movie?movie_id=abc123, youtube, single
+https://www.youtube.com/movie, youtube, none
+https://x.com/i/spaces/1yqJdxLmNvWxK, twitter, none
+https://vm.tiktok.com/ZMabcDEFG/, tiktok, single
+https://vt.tiktok.com/ZSabcDEFG/, tiktok, single

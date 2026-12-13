@@ -1,0 +1,12 @@
+# Netscape HTTP Cookie File
+# This file was exported from a browser.  Do not edit.
+
+.youtube.com	TRUE	/	FALSE	1893456000	CONSENT	WAQIAQgCEAEiAwgC
+#HttpOnly_.youtube.com	TRUE	/	TRUE	1893456000	SIDE_CHANNEL	KA4demo
+.youtube.com	TRUE	/	TRUE	0	YSC	DeMOsession
+.google.com	TRUE	/	TRUE	1893456000	S	"demo-value"
+youtube.com	FALSE	/watch	TRUE	1893456000	PREFCC	y
+.example.com	TRUE	/	FALSE	1893456000	sessionid	not-for-us
+localhost	FALSE	/	FALSE	0	localhostsession	not-for-us
+.gitee.com	TRUE	/	FALSE	1893456000	JSESSIONID	not-for-us
+notyoutube.com	FALSE	/	FALSE	0	ck	not-for-us

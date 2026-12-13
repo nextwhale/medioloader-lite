@@ -1,0 +1,264 @@
+# Promo card deny list (spec §8.1.3, plan Task 13).
+#
+# One entry per line; `#` starts a comment, inline or alone. Three kinds of row,
+# and they mean three different things:
+#   * a registrable domain (`amazon.com`) covers that site and every
+#     `www`/`m`/`music` sibling under it (`github.com` catches `gist.github.com`);
+#   * a public suffix (`gov.uk`, `gc.ca`) covers every page sitting under it
+#     (`www.gov.uk`);
+#   * a host (`apps.apple.com`, `store.steampowered.com`) names exactly that host
+#     and nothing beside it: `tv.apple.com` and `music.apple.com` stay eligible,
+#     which is why the app-store rows below are hosts and not `apple.com`.
+# A `label.*` row (`google.*`) matches that second-level label under any listed
+# public suffix, so one line covers a search engine's ccTLD fronts.
+#
+# Entries must have at least two labels: a bare `com` or `gov` line is ignored
+# by the loader on purpose (denying a whole TLD is never the intent), and so is
+# anything that is not a plain host — a scheme, a path, an IP. `*` is only
+# understood in the `label.*` form.
+#
+# This file is public and generic: categories of sites where a "download this
+# video with the pro version" card is noise, or where a commercial card has no
+# business at all (banking, government, medical). It says nothing about what
+# the pro version supports — the supported-site list is the pro version's
+# asset and never ships here (spec §1, §8.1.3).
+#
+# Collateral closure is decided per row, not by a rule that sounds clean. Some
+# rows below do close a media subdomain of the same site, and that is accepted
+# where the site's main business is not media and its video is DRM-locked or
+# promotional: a card there is an empty promise, which costs more trust than a
+# missed impression. Six rows are of that kind and each is marked `also closes`
+# on its own line — amazon.com (music.amazon), bbc.co.uk (iPlayer), mail.ru
+# (my.mail video), yahoo.com (news and video), naver.com (tv.naver), docker.com
+# (Hub's product clips).
+#
+# Deliberately absent:
+#   * the seven whitelisted sites and their aliases (their pages are the
+#     download panel's, or the A card's);
+#   * portals whose registrable domain carries the media a user actually came
+#     for — `qq.com` (v.qq.com), `163.com` (music.163.com) — where a line would
+#     cost a download, not just a card;
+#   * any site listed because its content is disapproved of. Whether a page
+#     carries downloadable media is what the card is for; this file is not the
+#     place for a stance, and a row here reads as one because the file ships.
+# News agencies are listed by their portal domain only; their separately hosted
+# video libraries stay outside this list.
+
+# Search engines
+google.*
+bing.com
+yahoo.com  # portal; also closes news/video subdomains (intended)
+duckduckgo.com
+baidu.com
+sogou.com
+so.com
+yandex.*
+naver.com  # search portal; also closes tv.naver (intended)
+seznam.cz
+ecosia.org
+qwant.com
+startpage.com
+brave.com
+
+# Encyclopedias and wikis
+wikipedia.org
+wikimedia.org
+
+# Code hosting and package registries
+github.com
+gitlab.com
+bitbucket.org
+gitee.com
+githubusercontent.com
+sourceforge.net
+stackoverflow.com
+stackexchange.com
+npmjs.com
+pypi.org
+crates.io
+docker.com  # registry/docs; also closes Hub's product clips (intended)
+nuget.org
+packagist.org
+rubygems.org
+maven.org
+readthedocs.io
+docs.rs
+git-scm.com
+
+# Mail providers
+gmail.com
+office.com
+icloud.com
+outlook.com
+live.com
+hotmail.com
+proton.me
+protonmail.com
+mail.ru  # mail; also closes my.mail video (intended)
+gmx.net
+gmx.com
+fastmail.com
+tutanota.com
+zoho.com
+126.com
+mail.com
+web.de
+tuta.com
+hushmail.com
+
+# Password managers
+1password.com
+bitwarden.com
+lastpass.com
+dashlane.com
+
+# Cloud storage and file transfer
+dropbox.com
+box.com
+mega.nz
+mediafire.com
+wetransfer.com
+4shared.com
+pcloud.com
+115.com
+onedrive.com
+
+# Banking and payments
+paypal.com
+stripe.com
+squareup.com
+adyen.com
+klarna.com
+alipay.com
+paytm.com
+razorpay.com
+visa.com
+mastercard.com
+americanexpress.com
+chase.com
+bankofamerica.com
+wellsfargo.com
+citi.com
+hsbc.com
+barclays.co.uk
+deutsche-bank.de
+revolut.com
+wise.com
+coinbase.com
+binance.com
+icbc.com.cn
+ccb.com
+abchina.com
+boc.cn
+cmbchina.com
+unionpay.com
+
+# Government and public administration
+usa.gov
+whitehouse.gov
+irs.gov
+ssa.gov
+uscis.gov
+usps.gov
+nasa.gov
+noaa.gov
+weather.gov
+cdc.gov
+fda.gov
+medicare.gov
+medicaid.gov
+va.gov
+justice.gov
+defense.gov
+canada.ca
+gc.ca
+gov.uk
+gov.cn
+gov.au
+gov.in
+gov.br
+gov.sg
+gov.hk
+gov.za
+gov.il
+gouv.fr
+go.jp
+gob.es
+admin.ch
+europa.eu
+
+# Medical
+who.int
+nih.gov
+nhs.uk
+mayoclinic.org
+clevelandclinic.org
+hopkinsmedicine.org
+webmd.com
+healthline.com
+medicalnewstoday.com
+medscape.com
+uptodate.com
+drugs.com
+medlineplus.gov
+dxy.cn
+haodf.com
+
+# Mainstream news
+cnn.com
+nytimes.com
+wsj.com
+washingtonpost.com
+theguardian.com
+bbc.com
+bbc.co.uk  # news; also closes iPlayer, which is DRM anyway (intended)
+reuters.com
+bloomberg.com
+apnews.com
+nbcnews.com
+cbsnews.com
+foxnews.com
+usatoday.com
+npr.org
+economist.com
+ft.com
+aljazeera.com
+dw.com
+lemonde.fr
+spiegel.de
+elpais.com
+scmp.com
+people.com.cn
+xinhuanet.com
+thepaper.cn
+caixin.com
+
+# Shopping
+amazon.com  # shopping; also closes music.amazon, DRM anyway (intended)
+amazon.co.uk
+amazon.de
+amazon.co.jp
+ebay.com
+walmart.com
+target.com
+bestbuy.com
+etsy.com
+aliexpress.com
+alibaba.com
+taobao.com
+tmall.com
+jd.com
+pinduoduo.com
+temu.com
+shopify.com
+rakuten.co.jp
+flipkart.com
+mercadolibre.com
+
+# App stores
+apps.apple.com
+itunes.apple.com
+store.steampowered.com
+epicgames.com
+f-droid.org
+appgallery.huawei.com

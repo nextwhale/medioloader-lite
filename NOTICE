@@ -1,0 +1,74 @@
+MedioLoader Lite
+Copyright 2026 The MedioLoader Lite authors
+
+This product includes software developed at
+The MedioLoader Lite project (https://github.com/nextwhale/medioloader-opensource).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+────────────────────────────────────────────────────────────────────────
+Bundled third-party binaries
+────────────────────────────────────────────────────────────────────────
+
+This program is distributed together with standalone executables it runs as
+child processes: the media parsing library, the script engine and the media
+merging tool. They are aggregate works: this program's own Apache-2.0 code
+neither links against, modifies, nor embeds them, and each keeps its own
+license.
+
+`THIRD_PARTY_LICENSES.md`, generated at build time by
+`scripts/fetch-components.sh` next to the binaries it describes, lists for
+each of them its upstream repository, release tag, asset name, SHA-256,
+license and where to obtain its source. It is shipped inside every package.
+
+The media resolver's executable contains GPL-licensed code, and the media
+merger is a GPL-licensed static build. The resolver's own source is the
+`yt-dlp.tar.gz` release archive; every package ships it in the `vendor/`
+directory next to this file (macOS: `Contents/Resources/vendor/`), together
+with `gpl-3.0.txt`.
+
+Written offer for third-party source
+------------------------------------
+
+Two parts are not shipped as source:
+
+  * the media merger (FFmpeg), an unmodified static build whose exact version
+    and build configuration are known only from its `-version` output, which
+    `THIRD_PARTY_LICENSES.md` records; that version names the FFmpeg release
+    at <https://ffmpeg.org/releases/>;
+  * the GPL-licensed libraries that PyInstaller bundled into the resolver
+    beyond the archive shipped in `vendor/` (upstream publishes no per-build
+    inventory of their versions, so `THIRD_PARTY_LICENSES.md` lists the
+    dependency table instead).
+
+Under GPLv3 §6(b) the MedioLoader Lite project offers, to anyone who received
+this program, to supply the complete corresponding source of those parts on
+request:
+
+  * for at least three years after the release that shipped it,
+  * at no charge beyond the cost of performing the source distribution,
+  * by asking at <https://github.com/nextwhale/medioloader-opensource/issues>
+    ("Corresponding source request").
+
+If a package you received lacks `vendor/yt-dlp-<tag>.tar.gz`, that address
+will supply that archive too.
+
+Brand marks
+-----------
+
+The site tiles in `src/site_icons.rs` embed seven SVG glyph paths and brand
+colours taken from **simple-icons** (https://simple-icons.org), released under
+CC0-1.0 (public domain). Only the seven marks this app needs are vendored; the
+library's remaining icons are not part of this work. Each mark keeps its own
+brand identity: it is shown to indicate which site a tile opens, and carries no
+sponsorship or endorsement. Trademarks remain the property of their owners.

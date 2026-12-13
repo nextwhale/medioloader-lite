@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+
+  Probe fixture B: a blog post with one embedded video (Review Focus 1:
+  "偶发媒体" — a page that hosts a single clip must not open a promo card by
+  itself, spec §8.1.2). Everything else on the page is chrome: images, styles,
+  scripts, a JSON API call and a comment-fragment URL that only looks like a
+  media path.
+
+  Hosts are RFC 2606 reserved, so no request reaches a real site.
+
+  Measured `streams`: 1 — `https://media.example.com/posts/42/clip.mp4`,
+  referenced twice (element and timeline) and counted once. Asserted in
+  `src/pageprobe.rs`, produced for real by `scripts/probe-parity.mjs`.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notes from a kitchen — One clip</title>
+    <link rel="stylesheet" href="https://blog.example.com/assets/site.css" />
+    <meta property="og:image" content="https://blog.example.com/media/cover.jpg" />
+  </head>
+  <body>
+    <article>
+      <h1>One clip</h1>
+      <p>Text, and below it the video someone embedded.</p>
+      <video
+        controls
+        width="640"
+        poster="https://blog.example.com/media/cover.jpg"
+        src="https://media.example.com/posts/42/clip.mp4"
+      ></video>
+      <img src="https://blog.example.com/media/step-1.jpg" alt="step one" />
+      <img src="https://blog.example.com/media/step-2.webp" alt="step two" />
+    </article>
+    <script>
+      // The same file, asked for again with a range and a seek fragment.
+      const x = new XMLHttpRequest();
+      x.open('GET', 'https://media.example.com/posts/42/clip.mp4?start=0#t=12');
+      x.send();
+
+      // Not media, whatever the path looks like.
+      fetch('https://blog.example.com/assets/comment.js');
+      fetch('https://blog.example.com/media/clip.mp4/comments.json');
+      fetch('https://count.example.net/beacon?post=42');
+    </script>
+  </body>
+</html>

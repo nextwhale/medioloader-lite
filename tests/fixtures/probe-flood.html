@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+
+  Probe fixture D: a catalogue page that preloads the manifest of every title it
+  shows (plan Task 12 review, item 3). Six hundred distinct container URLs, which
+  is the shape that has to prove the candidate ceiling works *in the script* — it
+  is the only wall between a page and the size of every bridge message that
+  follows, and Rust cannot put it up after the payload is already allocated.
+
+  Hosts are RFC 2606 reserved, so no request reaches a real site.
+
+  Measured by `scripts/probe-parity.mjs`: exactly `MAX_KEYS` (500) candidates with
+  `truncated: true`, and a second snapshot is posted so the truncation actually
+  reaches Rust rather than being swallowed by the stop.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Catalogue Example — All Titles</title>
+    <link rel="stylesheet" href="https://static.example.com/grid.css" />
+  </head>
+  <body>
+    <div id="grid"></div>
+    <script>
+      // The grid prefetches every title's master playlist. A real player asks
+      // for these one at a time as the user scrolls; a catalogue page that
+      // preloads them all is the worst case for the ceiling.
+      const TITLES = 'https://vod.example.com/hls/';
+      for (let i = 1; i <= 600; i++) {
+        fetch(TITLES + 't' + i + '/master.m3u8?token=' + i);
+      }
+      // And the segments nobody should ever count.
+      for (let i = 1; i <= 40; i++) {
+        fetch('https://vod.example.com/hls/t1/seg-' + i + '.ts');
+      }
+    </script>
+  </body>
+</html>

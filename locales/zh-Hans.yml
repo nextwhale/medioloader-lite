@@ -1,0 +1,255 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: 确定
+  cancel: 取消
+
+components:
+  resolver: 媒体解析库
+  engine: 脚本引擎
+  muxer: 合并工具
+
+panel:
+  title: 媒体
+  auto: 自动
+  detecting: 解析中…
+  rescan: 重新扫描
+  download: 下载
+  audio: 仅音频
+  merge: 需要合并音轨后才能播放
+  empty: 这个页面没有可下载的媒体
+  update_library: 更新媒体解析库
+  import_account: 导入登录状态
+  get_pro: 获取专业版
+
+promo:
+  cta: 免费下载专业版
+  title: 检测到该站点提供视频资源
+  detected: 本页检测到 %{count} 个媒体地址
+  detected_many: 本页检测到多个媒体地址
+  line: 这个站点的视频，用 %{pro} 专业版可免费下载。
+  sub: 专业版支持 %{sites}+ 网站的 m3u8 / mp4 嗅探与批量下载。
+  batch:
+    line: 想一次下载整个主页或合集？
+    sub: '%{pro} 专业版支持频道、播放列表与合集的批量下载。'
+
+pro:
+  prompt:
+    title: 仅专业版支持
+    resolution: 该分辨率仅专业版支持下载，是否立即下载？
+    site: 该站点仅专业版支持下载，是否立即下载？
+
+error:
+  network: 网络有问题，请检查连接后重试。
+  needs_login: 这个视频需要登录后才能下载。
+  site_login_required: 这个站点或这个页面需要登录后才能下载。
+  lib_outdated: 媒体解析库版本过旧，更新后重试。
+  unknown: 下载失败了，请重试。
+
+settings:
+  title: 设置
+  close: 关闭
+  nav:
+    appearance: 外观
+    downloads: 下载
+    detection: 检测
+    components: 组件
+    storage: 存储
+    about: 关于
+  appearance:
+    theme: 主题
+    theme_system: 跟随系统
+    theme_light: 浅色
+    theme_dark: 深色
+    language: 语言
+    language_system: 跟随系统
+    language_en: English
+    language_zh: 简体中文
+  downloads:
+    folder: 下载目录
+    fixed_note: 下载的文件会保存到这里。
+    open: 打开下载目录
+    open_failed: 没能打开这个文件夹，请再试一次。
+    engine: 地址栏搜索引擎
+  detection:
+    auto: 自动检测媒体
+    auto_note: 开启后，页面打开时会自动侦测，并可能主动弹出浮窗；关闭后不主动侦测，点「媒体资源」打开浮窗时才侦测可下载资源。
+  components:
+    channel: 更新通道
+    channel_nightly: 每日构建
+    channel_stable: 稳定版
+    check: 检查更新
+    download: 下载更新
+    versions: '当前版本 %{local} → 最新版本 %{latest}'
+    never_checked: 还没有检查过
+    update_available: 有新版本可用。
+    up_to_date: 已是最新版本。
+    no_asset: 此平台暂无发布版本。
+    check_failed: 没能连上更新源，仍显示上次检查结果。
+    hash_missing: 这个版本没有该文件的校验值，无法验证，不会安装。
+    last_checked: '上次检查：%{time}'
+    downloading: 正在下载…
+    installed: 已更新。
+    note: 只有按下「下载更新」才会下载组件，后台不会拉取任何文件。
+    stopped:
+      no_update: 没有需要下载的更新。
+      unverifiable: 这个版本没有该文件的校验值，未安装。
+      download: 下载未完成，请重试。
+      bad_sha: 下载文件的校验值不符，已删除该文件，保留你当前的版本。
+      smoke: 新版本无法运行，未安装，保留你当前的版本。
+      write: 更新安装失败，请检查磁盘空间后重试。
+      restart: 更新已就绪，重启应用后生效。
+  storage:
+    usage: 当前占用 %{size}
+    clear: 释放空间
+    note: 只释放磁盘空间，不会清除你的登录状态与网页数据。
+    done: 已清理，释放了 %{size}
+    failed: 暂时无法清理，请稍后再试。
+  about:
+    version: 版本 %{version}
+    check: 检查更新
+    licenses: 查看许可
+    licenses_back: 返回
+    licenses_missing: 没能读取许可文件，改为打开应用所在文件夹。
+    pro: 了解 MedioLoader 专业版
+    checking: 正在检查…
+    available: 发现新版本 %{version}。
+    update_not_published: 这个平台还没有发布安装包。
+    up_to_date: 已是最新版本。
+    download: 下载更新
+    downloading: 正在下载更新…%{percent}%
+    ready: 版本 %{version} 已下载，重启即可安装。
+    restart: 重启安装
+    install_on_quit: 退出时安装
+    open_release: 打开发布页
+    download_failed: 没能下载更新，请检查网络后重试。
+    blocked:
+      not_packaged: 当前是开发版本，无法自行更新。
+      downloads: 当前副本在「下载」或桌面上。把它移到「应用程序」即可就地更新，或打开发布页手动下载。
+      disk_image: 当前副本在挂载的磁盘映像里。把它拷到「应用程序」即可就地更新，或打开发布页手动下载。
+      outside: 当前副本不在「应用程序」文件夹里，无法自行更新。请把它移到「应用程序」，或打开发布页手动下载。
+      read_only: 当前副本所在文件夹不可写，无法自行更新。请打开发布页手动下载。
+      no_installation: 当前副本无法自行更新。请打开发布页手动下载。
+
+account:
+  title: 登录状态
+  browser: 浏览器
+  import: 导入登录状态
+  importing: 正在导入…
+  imported: '已导入 %{count} 条 cookie（%{time}）'
+  manual: 导入 cookies.txt 文件…
+  manual_hint: 从浏览器导入失败时，可以把浏览器导出的 cookies.txt 文件选进来。
+  quit_hint: 导入前需要把目标浏览器完全退出。
+  clear: 清除登录状态
+  cleared: 已清除登录状态
+  clear_failed: 无法移除登录状态，请检查应用的数据文件夹是否可写后重试。
+  empty: 这个文件里没有 YouTube 或 Google 的登录状态。
+  bad_row: '这个文件不是浏览器的 cookies 导出文件：第 %{row} 行格式不对。'
+  too_large: 这个文件太大，不像是浏览器的 cookies 导出文件。请改用从浏览器导入。
+  write_failed: 无法保存登录状态，请检查磁盘空间后重试。
+  file_unreadable: 无法打开或读取这个文件。请确认文件存在且可以打开后重试。
+  sign_in_hint: 本版本不能在应用内登录 Google。要下载需要登录的视频，请从浏览器导入；想在应用内登录浏览，请使用专业版。
+  open_login: 在系统浏览器打开 YouTube 登录
+  failed:
+    not_installed: 没找到这个浏览器的登录状态，请确认已安装并登录过 YouTube。
+    browser_running: 这个浏览器还在运行，请完全退出后再导入。
+    refused: 系统拒绝了读取。请在系统设置的隐私与安全性中允许访问（Safari 还需要完全磁盘访问），然后重试。
+    unknown: 导入没有完成，请稍后再试。
+
+sidebar:
+  title: 下载
+  collapse: 收起
+  filter:
+    all: 全部
+    active: 进行中
+    done: 已完成
+    failed: 失败
+  clear_done: 清空已完成
+  open_folder: 打开下载目录
+  empty:
+    all: 还没有下载内容
+    active: 没有正在进行的下载
+    done: 还没有完成的任务
+    failed: 没有失败的任务
+  row:
+    start: 开始
+    pause: 暂停
+    resume: 继续
+    retry: 重试
+    play: 播放
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / 约 %{total}'
+    downloaded: 已下 %{done}
+    speed: '%{size}/s'
+    fragments: 第 %{index}/%{count} 片
+    details: 详情
+    details_note: 最后 %{count} 行输出，先后顺序不代表时间顺序。
+  menu:
+    open: 操作
+    close: 收起
+    play: 播放
+    open_folder: 打开目录
+    copy_name: 复制文件名
+    delete: 删除
+  delete:
+    question: '删除这条下载？%{name}'
+    file: 同时删除文件
+    confirm: 删除
+
+shell:
+  new_tab: 新标签页
+  newtab:
+    recent: 最近访问
+    more: 更多网站 2000+
+    headline: '%{name} · 支持 %{count} 个站点的视频下载'
+    steps_title: 还没有下载过？
+    step_open: ① 打开一个视频页
+    step_media: ② 点工具栏「媒体资源」
+    step_quality: ③ 选清晰度下载
+  tab:
+    new: 新建标签页
+    close: 关闭标签页
+  nav:
+    back: 后退
+    forward: 前进
+    reload: 重新加载
+  address:
+    placeholder: 搜索或输入网址
+  downloads:
+    count: 下载任务：%{count}
+  theme:
+    to_dark: 切换到深色模式
+    to_light: 切换到浅色模式
+  menu:
+    file: 文件
+    new_tab: 新建标签页
+    close_tab: 关闭标签页
+    view: 显示
+    focus_address: 聚焦地址栏
+  media:
+    idle: 媒体
+    hub: 媒体资源
+    download: 下载
+    pro: 专业版
+    disabled: 无媒体
+
+player:
+  unsupported:
+    mac: QuickTime 不支持 %{format} 格式！请在 Finder 中通过其它播放器（如 VLC 等）播放，或下载专业版转码。
+    win: Windows 播放器可能不支持 %{format} 格式！请在资源管理器中通过其它播放器（如 VLC 等）播放，或下载专业版转码。
+    linux: 需要支持 %{format} 的播放器（如 VLC）
+
+update:
+  available: 新版本 %{version} 已发布，可在设置中更新。
+  dismiss: 知道了
+
+notice:
+  title: 使用须知
+  rights: 请只下载你有权保存的内容，并遵守平台条款与当地法律。
+  transcode: 本软件不提供转码，文件按原始格式保存。
+  privacy: 本软件没有服务器，也不会上传你的任何数据。
+  sites: 免费版支持 YouTube、TikTok、X（Twitter）3 个站点的免费下载（视频最高 720P）；更多站点与更高分辨率由专业版支持。
+  agree: 我同意

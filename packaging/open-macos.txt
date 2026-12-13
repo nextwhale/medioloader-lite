@@ -1,0 +1,37 @@
+MedioLoader Lite - how to open it for the first time
+MedioLoader Lite - 首次打开的方法
+
+ENGLISH
+
+1. Drag "MedioLoader Lite" from this window into "Applications".
+2. Open Applications, right-click (or hold Control and click) "MedioLoader Lite", and choose "Open".
+3. In the dialog, choose "Open" again. After that a normal double-click works.
+
+If macOS still stops the app: open System Settings > Privacy & Security, scroll to the Security section,
+and choose "Open Anyway", then open the app again.
+
+Why the warning appears: MedioLoader Lite is free and open source, and its builds are not notarized by
+Apple. The warning is about that missing paid certificate, not about a virus. The source of the app and the
+origin of every program it ships with are listed on the release page.
+
+If the message says the app "is damaged" (已损坏) instead of "cannot be opened", this Mac's Gatekeeper
+policy is stricter and right-click > Open does not get past that screen. Please send your macOS version and a
+screenshot of the message to
+https://github.com/nextwhale/medioloader-opensource/issues
+We are evaluating paid notarization.
+
+简体中文
+
+1. 把这个窗口里的 "MedioLoader Lite" 拖进"应用程序"（Applications）。
+2. 打开"应用程序"，右键（或按住 Control 点按）"MedioLoader Lite"，选择"打开"。
+3. 在弹出的窗口里再点一次"打开"。之后正常双击就能打开。
+
+如果系统仍然拦截：打开"系统设置">"隐私与安全性"，向下找到"安全性"一栏，点"仍要打开"，再打开应用。
+
+为什么会提示：MedioLoader Lite 是免费开源软件，它的构建没有做苹果的付费公证。提示说的是缺少那份证书，
+不是病毒。本应用和随包每个程序的来源都列在 Release 页面上。
+
+如果看到的是"已损坏"而不是"无法打开"，说明这台机器的 Gatekeeper 策略更严格，右键"打开"也过不去。请把
+你的 macOS 版本和这条提示的截图发到
+https://github.com/nextwhale/medioloader-opensource/issues
+我们正在评估付费公证。

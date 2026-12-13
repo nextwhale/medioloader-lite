@@ -1,0 +1,22 @@
+{
+  "name": "MedioLoader Lite",
+  "id": "com.medioloader.lite",
+  "version": "0.1.0",
+  "build": 1,
+  "nsh": ">=0.9, <0.10",
+  "rust": ".",
+  "root": "App",
+  "singleInstance": true,
+  "appearance": "system",
+  "locales": [
+    "zh-CN",
+    "zh-Hans"
+  ],
+  "updater": {
+    "github": "nextwhale/medioloader-opensource",
+    "publicKey": "RzjesGOnZkWU8chXnkA3BJbCsZzDqB46CT2LwcwVqQs="
+  },
+  "features": [
+    "updater"
+  ]
+}

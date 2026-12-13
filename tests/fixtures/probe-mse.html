@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+
+  Probe fixture C: an MSE player on a DASH site (spec §8.1.2). This is the
+  shape that stresses the counting rule the most: the `<video>` plays a
+  `blob:` MediaSource, the page fetches one `.mpd`, and the player then pulls
+  one `init.mp4` per representation plus sixty `.m4s` fragments. The
+  fragments are invisible to the whitelist; the init files are not, and that
+  is the honest ceiling of a count that cannot ask the site what a "video" is.
+
+  Hosts are RFC 2606 reserved, so no request reaches a real site.
+
+  Candidates the probe posts: 4 — the blob, the manifest, and one init segment
+  per representation. **After the manifest-directory fold that is 2**: one title
+  played through one MediaSource, below the auto-card gate. Asserted in
+  `src/pageprobe.rs`, produced for real by `scripts/probe-parity.mjs`.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DASH Example — Stream 9</title>
+    <link rel="stylesheet" href="https://player.example.net/ui.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <video id="v" autoplay muted playsinline></video>
+    </div>
+    <script>
+      // dash.js / Shaka: a MediaSource, a manifest, per-representation init
+      // segments, then the fragments.
+      const media = new MediaSource();
+      const video = document.getElementById('v');
+      video.src = URL.createObjectURL(media);
+
+      fetch('https://dash.example.net/streams/9/manifest.mpd?sig=1');
+
+      const INIT = [
+        'https://dash.example.net/streams/9/video/init.mp4',
+        'https://dash.example.net/streams/9/audio/init.mp4',
+      ];
+      for (const url of INIT) {
+        const r = new XMLHttpRequest();
+        r.open('GET', url);
+        r.send();
+      }
+
+      const FRAG = 'https://dash.example.net/streams/9/video/';
+      for (let i = 0; i < 60; i++) {
+        const r = new XMLHttpRequest();
+        r.open('GET', FRAG + 'chunk-' + i + '.m4s?n=' + i);
+        r.send();
+      }
+
+      // The subtitle track and the player's own telemetry endpoint.
+      fetch('https://dash.example.net/streams/9/subs.vtt');
+      fetch('https://stats.example.org/metrics?session=9');
+    </script>
+  </body>
+</html>
