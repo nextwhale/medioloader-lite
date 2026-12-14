@@ -24,14 +24,14 @@ Vimeo、Reddit 以及其它视频站点会显示一张 [**MedioLoader Pro**](htt
 
 ## 下载
 
-到[最新 Release](https://github.com/nextwhale/medioloader-opensource/releases/latest)按平台和架构取文件：
+到[最新 Release](https://github.com/nextwhale/medioloader-lite/releases/latest)按平台和架构取文件：
 
 | 平台 | 架构 | 文件 |
 | --- | --- | --- |
-| [macOS 14+](https://github.com/nextwhale/medioloader-opensource/releases/latest) | Apple 芯片（arm64） | `MedioLoaderLite-<version>-macos-aarch64.dmg` |
-| [macOS 14+](https://github.com/nextwhale/medioloader-opensource/releases/latest) | Intel（x86_64） | `MedioLoaderLite-<version>-macos-x86_64.dmg` |
-| [Windows 10/11](https://github.com/nextwhale/medioloader-opensource/releases/latest) | x86_64 | `MedioLoaderLite-<version>-windows-x86_64.zip` |
-| [Linux](https://github.com/nextwhale/medioloader-opensource/releases/latest) | x86_64 | `MedioLoaderLite-<version>-linux-x86_64.tar.gz` |
+| [macOS 14+](https://github.com/nextwhale/medioloader-lite/releases/latest) | Apple 芯片（arm64） | `MedioLoaderLite-<version>-macos-aarch64.dmg` |
+| [macOS 14+](https://github.com/nextwhale/medioloader-lite/releases/latest) | Intel（x86_64） | `MedioLoaderLite-<version>-macos-x86_64.dmg` |
+| [Windows 10/11](https://github.com/nextwhale/medioloader-lite/releases/latest) | x86_64 | `MedioLoaderLite-<version>-windows-x86_64.zip` |
+| [Linux](https://github.com/nextwhale/medioloader-lite/releases/latest) | x86_64 | `MedioLoaderLite-<version>-linux-x86_64.tar.gz` |
 
 两个 macOS 包是**故意分开**的：Apple 芯片包不能在 Intel Mac 上运行，Intel 包也不能在 Apple 芯片上运行。
 按「苹果菜单 → 关于本机」里的芯片类型选。
@@ -55,7 +55,7 @@ Vimeo、Reddit 以及其它视频站点会显示一张 [**MedioLoader Pro**](htt
 
 如果看到的是**「已损坏」**而不是「无法打开」，说明这台机器的 Gatekeeper 策略更严格，右键"打开"也过不去这一屏。
 请把你的 macOS 版本和这条提示的截图发到
-[issue](https://github.com/nextwhale/medioloader-opensource/issues)；我们正在评估付费公证。
+[issue](https://github.com/nextwhale/medioloader-lite/issues)；我们正在评估付费公证。
 
 **Windows**
 
@@ -132,7 +132,7 @@ MedioLoader Lite 自己的代码是 **Apache-2.0**；见 `LICENSE` 与 `NOTICE`�
   与构建配置记在 `THIRD_PARTY_LICENSES.md`。
 
 该承诺是：每个版本发布后至少三年内，收到该版本的人都可以在
-<https://github.com/nextwhale/medioloader-opensource/issues> 索取合并工具二进制的源码，以及解析库可执行文件
+<https://github.com/nextwhale/medioloader-lite/issues> 索取合并工具二进制的源码，以及解析库可执行文件
 里未随包提供的 GPL 组件的源码，只收执行源码分发本身的成本价。
 
 每个发布压缩包都带有解析库自身的源码 `vendor/yt-dlp-<tag>.tar.gz`，与 `vendor/gpl-3.0.txt` 及上述
@@ -165,8 +165,8 @@ sudo apt-get install libgtk-4-dev libwebkitgtk-6.0-dev pkg-config clang
 然后抓取内置组件并运行：
 
 ```sh
-git clone https://github.com/nextwhale/medioloader-opensource.git
-cd medioloader-opensource
+git clone https://github.com/nextwhale/medioloader-lite.git
+cd medioloader-lite
 bash scripts/fetch-components.sh --os macos --arch arm64   # macos|windows|linux，arm64|x86_64
 nsh run
 ```
@@ -207,5 +207,5 @@ docs/           设计文档、实现计划、spike 结果
 ## 参与贡献
 
 问题反馈：
-[github.com/nextwhale/medioloader-opensource/issues](https://github.com/nextwhale/medioloader-opensource/issues)。
+[github.com/nextwhale/medioloader-lite/issues](https://github.com/nextwhale/medioloader-lite/issues)。
 提交改动前请读 `CONTRIBUTING.md`：里面有开发环境、界面规则和发布签名密钥的说明。

@@ -40,7 +40,7 @@ person cutting the release; that role owns the manual checks CI cannot take.
 - the generated `latest.json` contains `id`, `version` and, per platform, `url`, `sha256` and `size`; `latest.json.sig`
   is a base64 Ed25519 signature;
 - with `updater.github` set, `nsh update-manifest` warns unless `--base-url` names the release tag; the workflow
-  always passes `https://github.com/nextwhale/medioloader-opensource/releases/download/<tag>`.
+  always passes `https://github.com/nextwhale/medioloader-lite/releases/download/<tag>`.
 
 What `nsh package` ships from the app directory was checked on the same throwaway tree, whose `assets/` held
 `open-macos.txt`, `probe.js` and `promo-deny.txt`. The bundle's `Contents/Resources/nsh/assets/` came out with

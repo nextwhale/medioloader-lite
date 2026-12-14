@@ -322,7 +322,7 @@ jobs:
           umask 077
           printf '%s' "$UPDATE_SIGNING_KEY" > "$key"
           nsh update-manifest --entry . --key "$key" \
-            --base-url "https://github.com/nextwhale/medioloader-opensource/releases/download/$TAG" \
+            --base-url "https://github.com/nextwhale/medioloader-lite/releases/download/$TAG" \
             -o dist "dist/${ASSET_NAME}-"*.tar.gz "dist/${ASSET_NAME}-"*.zip
           scripts/check-artifacts.sh dist
           rm -f "$key"

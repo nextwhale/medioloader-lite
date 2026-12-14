@@ -29,14 +29,14 @@ count](docs/images/download-en.png)
 ## Download
 
 Grab the file for your platform and architecture from the
-[latest release](https://github.com/nextwhale/medioloader-opensource/releases/latest):
+[latest release](https://github.com/nextwhale/medioloader-lite/releases/latest):
 
 | Platform | Architecture | File |
 | --- | --- | --- |
-| [macOS 14+](https://github.com/nextwhale/medioloader-opensource/releases/latest) | Apple silicon (arm64) | `MedioLoaderLite-<version>-macos-aarch64.dmg` |
-| [macOS 14+](https://github.com/nextwhale/medioloader-opensource/releases/latest) | Intel (x86_64) | `MedioLoaderLite-<version>-macos-x86_64.dmg` |
-| [Windows 10/11](https://github.com/nextwhale/medioloader-opensource/releases/latest) | x86_64 | `MedioLoaderLite-<version>-windows-x86_64.zip` |
-| [Linux](https://github.com/nextwhale/medioloader-opensource/releases/latest) | x86_64 | `MedioLoaderLite-<version>-linux-x86_64.tar.gz` |
+| [macOS 14+](https://github.com/nextwhale/medioloader-lite/releases/latest) | Apple silicon (arm64) | `MedioLoaderLite-<version>-macos-aarch64.dmg` |
+| [macOS 14+](https://github.com/nextwhale/medioloader-lite/releases/latest) | Intel (x86_64) | `MedioLoaderLite-<version>-macos-x86_64.dmg` |
+| [Windows 10/11](https://github.com/nextwhale/medioloader-lite/releases/latest) | x86_64 | `MedioLoaderLite-<version>-windows-x86_64.zip` |
+| [Linux](https://github.com/nextwhale/medioloader-lite/releases/latest) | x86_64 | `MedioLoaderLite-<version>-linux-x86_64.tar.gz` |
 
 The two macOS builds are separate on purpose: the Apple silicon build does not run on Intel Macs and the Intel
 build does not run on Apple silicon. Pick the one that matches your machine (Apple menu → About This Mac).
@@ -62,7 +62,7 @@ press **Open Anyway**, and open the app again.
 
 If the message says the app **"is damaged"** (已损坏) rather than "cannot be opened", this Mac's Gatekeeper policy
 is stricter and right-click → Open does not get past that screen. Send your macOS version and a screenshot of the
-message to the [issue tracker](https://github.com/nextwhale/medioloader-opensource/issues); we are evaluating paid
+message to the [issue tracker](https://github.com/nextwhale/medioloader-lite/issues); we are evaluating paid
 notarization.
 
 **Windows**
@@ -149,7 +149,7 @@ repository, release tag, asset name, SHA-256, license text and where to obtain t
   §6(b), and the version and build configuration the binary reports are recorded in `THIRD_PARTY_LICENSES.md`.
 
 That offer is: for at least three years after a release, anyone who received it can ask at
-<https://github.com/nextwhale/medioloader-opensource/issues> for the source of the FFmpeg binary and of any GPL
+<https://github.com/nextwhale/medioloader-lite/issues> for the source of the FFmpeg binary and of any GPL
 component inside the resolver that the shipped archive does not contain, at no charge beyond the cost of sending it.
 
 Every release archive contains the resolver's own source, `vendor/yt-dlp-<tag>.tar.gz`, beside `vendor/gpl-3.0.txt`
@@ -184,8 +184,8 @@ sudo apt-get install libgtk-4-dev libwebkitgtk-6.0-dev pkg-config clang
 Then fetch the bundled components and run the app:
 
 ```sh
-git clone https://github.com/nextwhale/medioloader-opensource.git
-cd medioloader-opensource
+git clone https://github.com/nextwhale/medioloader-lite.git
+cd medioloader-lite
 bash scripts/fetch-components.sh --os macos --arch arm64   # macos|windows|linux, arm64|x86_64
 nsh run
 ```
@@ -228,6 +228,6 @@ docs/           design spec, implementation plan, spike results
 ## Contributing
 
 Bug reports are welcome at
-[github.com/nextwhale/medioloader-opensource/issues](https://github.com/nextwhale/medioloader-opensource/issues).
+[github.com/nextwhale/medioloader-lite/issues](https://github.com/nextwhale/medioloader-lite/issues).
 Read `CONTRIBUTING.md` before sending a change; it covers the development setup, the project's UI rules and the
 release signing key.

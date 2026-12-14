@@ -13,7 +13,7 @@
     "zh-Hans"
   ],
   "updater": {
-    "github": "nextwhale/medioloader-opensource",
+    "github": "nextwhale/medioloader-lite",
     "publicKey": "RzjesGOnZkWU8chXnkA3BJbCsZzDqB46CT2LwcwVqQs="
   },
   "features": [

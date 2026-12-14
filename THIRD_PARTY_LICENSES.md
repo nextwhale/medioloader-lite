@@ -600,7 +600,7 @@ project's written offer under GPLv3 §6(b): on request, for at least three
 years after the release that shipped this binary, the project will send
 anyone who received it a copy of that corresponding source at no charge
 beyond the cost of sending it. Ask through
-<https://github.com/nextwhale/medioloader-opensource/issues>.
+<https://github.com/nextwhale/medioloader-lite/issues>.
 
 ---
 

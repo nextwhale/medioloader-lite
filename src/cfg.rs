@@ -27,7 +27,7 @@ pub const FREE_MAX_HEIGHT: u32 = 720;
 
 /// The GitHub repository the app updates itself from (`nsh.json`
 /// `"updater": { "github": ... }`, spec §10).
-pub const UPDATER_REPO: &str = "nextwhale/medioloader-opensource";
+pub const UPDATER_REPO: &str = "nextwhale/medioloader-lite";
 
 /// Distinct media streams a page must show before the promo card opens by
 /// itself (spec §8.1.2; calibrated by §15-S7).
