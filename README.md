@@ -16,6 +16,16 @@ the commercial edition that handles 2,000+ sites, higher resolutions, batch down
 [System requirements](#system-requirements) · [Privacy](#privacy) · [Build from source](#build-from-source) ·
 [简体中文](README.zh-CN.md)
 
+The new tab page: the three free sites, the Pro-only sites under a lock, and the three steps.
+
+![MedioLoader Lite's new tab page: the YouTube, TikTok and X tiles, the locked Instagram, Twitch, Vimeo and
+2,000+ tiles, and the three-step guide](docs/images/main-en.png)
+
+A video playing in the built-in browser while its free 720p download runs in the Downloads list.
+
+![An X video page playing with the Downloads list open: 25% done, 34.6 MB of about 141 MB, with speed and part
+count](docs/images/download-en.png)
+
 ## Download
 
 Grab the file for your platform and architecture from the

@@ -13,6 +13,15 @@ Vimeo、Reddit 以及其它视频站点会显示一张 [**MedioLoader Pro**](htt
 [下载](#下载) · [首次打开](#首次打开) · [支持什么](#支持什么) · [系统要求](#系统要求) · [隐私](#隐私) ·
 [从源码构建](#从源码构建) · [English](README.md)
 
+新标签页：3 个免费下载的站点、带 🔒 的专业版站点，以及三步引导。
+
+![MedioLoader Lite 的新标签页：YouTube、TikTok、X 三个免费站点，Instagram、Twitch、Vimeo 与「更多网站 2000+」带锁，
+下方是三步引导](docs/images/main-zh.png)
+
+内置浏览器里播放视频，同时下载列表里跑着这条免费的 720P 下载。
+
+![X 的视频页正在播放，下载列表显示这条 720P 下载已完成 35%：44.2 MB / 约 127 MB，带速度与分片数](docs/images/download-zh.png)
+
 ## 下载
 
 到[最新 Release](https://github.com/nextwhale/medioloader-opensource/releases/latest)按平台和架构取文件：
