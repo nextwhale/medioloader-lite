@@ -1963,7 +1963,12 @@ fn site_tile_view(
     pro_prompt: Signal<Option<crate::ui::pro_prompt::ProPrompt>>,
 ) -> impl IntoElement {
     let key = tile.key();
-    let announced = tile.label_text();
+    // Read the name inside the closures: the 「更多网站」 tile's name is a
+    // translation, and an eager `t!` here freezes it in whichever locale was
+    // current when the grid was first built — which is the system language,
+    // because the shell mounts before the saved locale is applied.
+    let named = tile.clone();
+    let announced = tile.clone();
     let locked = tile.locked;
     // Built once for this view: `markup` formats a `String`, and a reactive
     // closure would rebuild it on every repaint.
@@ -2017,7 +2022,7 @@ fn site_tile_view(
         .gap(px(8.0))
         .rounded(move || theme().radius)
         .bg(move || theme().muted)
-        .label(announced.clone())
+        .label(move || announced.label_text())
         .test_id(&format!("site-tile-{key}"))
         .hover(|style| style.bg(move || theme().accent))
         .active(|style| style.bg(move || theme().primary))
@@ -2045,7 +2050,7 @@ fn site_tile_view(
             },
         ))
         .child(
-            text(move || announced.clone())
+            text(move || named.label_text())
                 .text_size(px(12.0))
                 .text_color(move || theme().foreground),
         )
