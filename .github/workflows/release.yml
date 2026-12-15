@@ -232,7 +232,12 @@ jobs:
           if (-not (Test-Path $gpl)) { throw "missing $gpl" }
           Copy-Item $source[0].FullName, $gpl (Join-Path $dir "vendor") -Force
           Get-ChildItem (Join-Path $dir "vendor")
+          # `nsh package --target windows` also writes a `MedioLoader Lite-setup.exe`
+          # installer next to the directory. This release ships the archive the
+          # README describes and the updater manifest expects, so the installer is
+          # not an asset: check-artifacts rejects any name it does not know.
           Remove-Item "dist/MedioLoader Lite.zip" -Force -ErrorAction SilentlyContinue
+          Remove-Item "dist/MedioLoader Lite-setup.exe" -Force -ErrorAction SilentlyContinue
           Remove-Item "dist/MedioLoader-Lite-*-windows-x86_64.zip" -Force -ErrorAction SilentlyContinue
           Compress-Archive -Path $dir -DestinationPath "dist/${env:ASSET_NAME}-$version-windows-x86_64.zip" -Force
 
