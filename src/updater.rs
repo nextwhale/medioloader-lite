@@ -1223,14 +1223,29 @@ mod tests {
         );
     }
 
+    /// The self-replace gate is macOS's own rule, and the test binary is an
+    /// unpackaged copy on every platform: on macOS that must block the update
+    /// install, on Windows and Linux it must not, because there the runtime
+    /// replaces the directory it was installed into (see [`install_blocker`]).
+    /// Asserting the macOS answer unconditionally is what made the Linux CI
+    /// build fail this test while the shipped Linux build was fine.
     #[test]
-    fn a_development_binary_cannot_replace_itself() {
+    fn the_self_replace_gate_only_blocks_an_unpackaged_macos_copy() {
         let executable = env::current_exe().unwrap();
         assert!(
             app_bundle(&executable).is_none(),
             "the test binary is not inside a .app: {}",
             executable.display()
         );
-        assert!(!can_auto_install());
+        if cfg!(target_os = "macos") {
+            assert_eq!(install_blocker(), Some(InstallBlocker::NotPackaged));
+            assert!(!can_auto_install(), "a dev build must not replace itself");
+        } else {
+            assert_eq!(install_blocker(), None);
+            assert!(
+                can_auto_install(),
+                "the packaged Windows and Linux builds replace their own directory"
+            );
+        }
     }
 }
