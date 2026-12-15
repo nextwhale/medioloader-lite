@@ -36,6 +36,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/build/bin"
 VENDOR="$ROOT/build/vendor"
 UA="MedioLoader-Lite-fetch-components/0.1"
+# Every request is bounded and retried. Without `--max-time` a connection that
+# stalls holds the script until the runner cancels the whole job, and nothing
+# on the way out says which URL was at fault; that is how a Windows release
+# build loses 40 minutes to one dead socket.
+CURL_META="--connect-timeout 15 --max-time 120 --retry 3 --retry-delay 2 --retry-all-errors"
+CURL_FILE="--connect-timeout 15 --max-time 900 --retry 3 --retry-delay 5 --retry-all-errors"
 GPLV3_URLS="https://www.gnu.org/licenses/gpl-3.0.txt https://raw.githubusercontent.com/FFmpeg/FFmpeg/master/COPYING.GPLv3"
 
 OS=""
@@ -170,7 +176,7 @@ sha_file() {
 # redirect; the final URL ends in /releases/tag/<tag>.
 latest_tag() {
     local repo="$1" url
-    url="$(curl -fsSIL -A "$UA" -o /dev/null -w '%{url_effective}' \
+    url="$(curl -fsSIL -A "$UA" $CURL_META -o /dev/null -w '%{url_effective}' \
         "https://github.com/$repo/releases/latest")" \
         || return 1
     case "$url" in
@@ -185,7 +191,7 @@ latest_tag() {
 
 expanded_assets() {
     local repo="$1" tag="$2"
-    curl -fsSL -A "$UA" "https://github.com/$repo/releases/expanded_assets/$tag"
+    curl -fsSL -A "$UA" $CURL_META "https://github.com/$repo/releases/expanded_assets/$tag"
 }
 
 asset_exists() {
@@ -327,7 +333,7 @@ else
     # yt-dlp is the only release that ships a checksum file; its entry is the
     # strongest claim, and the release page digest cross-checks all three.
     if asset_exists "$YTDLP_HTML" "$YTDLP_TAG" "SHA2-256SUMS"; then
-        sums="$(curl -fsSL -A "$UA" "$(download_url "$YTDLP_REPO" "$YTDLP_TAG" "SHA2-256SUMS")")" \
+        sums="$(curl -fsSL -A "$UA" $CURL_META "$(download_url "$YTDLP_REPO" "$YTDLP_TAG" "SHA2-256SUMS")")" \
             || die "could not download $YTDLP_REPO $YTDLP_TAG SHA2-256SUMS"
         YTDLP_SHA_EXPECTED="$(printf '%s\n' "$sums" \
             | awk -v a="$YTDLP_ASSET" '$2 == a { found = $1 } END { if (found != "") print found }')"
@@ -388,7 +394,7 @@ install_component() {
     url="$(download_url "$repo" "$tag" "$asset")"
     tmp="$OUT/.$target.part"
     log "$comp: downloading $asset ($tag)"
-    if ! curl -fL --retry 3 --retry-delay 2 -A "$UA" -o "$tmp" "$url"; then
+    if ! curl -fL -A "$UA" $CURL_FILE -o "$tmp" "$url"; then
         rm -f "$tmp"
         die "$comp: download failed: $url"
     fi
@@ -475,7 +481,7 @@ else
         log "yt-dlp: vendored source already present ($(basename "$YTDLP_ARCHIVE"))"
     else
         log "yt-dlp: downloading the corresponding source (yt-dlp.tar.gz)"
-        if ! curl -fL --retry 3 --retry-delay 2 -A "$UA" -o "$YTDLP_ARCHIVE.part" \
+        if ! curl -fL -A "$UA" $CURL_FILE -o "$YTDLP_ARCHIVE.part" \
             "$(download_url "$YTDLP_REPO" "$YTDLP_TAG" "yt-dlp.tar.gz")"; then
             rm -f "$YTDLP_ARCHIVE.part"
             die "yt-dlp: could not vendor the source tarball"
@@ -535,7 +541,7 @@ if [ "$NOTICE_ONLY" = 1 ]; then
 else
     GPLV3_TEXT=""
     for gpl_url in $GPLV3_URLS; do
-        if GPLV3_TEXT="$(curl -fsSL -A "$UA" "$gpl_url")" && [ -n "$GPLV3_TEXT" ]; then
+        if GPLV3_TEXT="$(curl -fsSL -A "$UA" $CURL_META "$gpl_url")" && [ -n "$GPLV3_TEXT" ]; then
             log "got the GNU GPLv3 text from $gpl_url"
             break
         fi
@@ -544,7 +550,7 @@ else
     [ -n "$GPLV3_TEXT" ] || die "could not fetch the GNU GPLv3 text from any source"
     printf '%s\n' "$GPLV3_TEXT" > "$VENDOR/gpl-3.0.txt"
 
-    QJS_LICENSE="$(curl -fsSL -A "$UA" "$QJS_LICENSE_URL")" \
+    QJS_LICENSE="$(curl -fsSL -A "$UA" $CURL_META "$QJS_LICENSE_URL")" \
         || die "could not fetch the quickjs-ng MIT text from $QJS_LICENSE_URL"
     printf '%s\n' "$QJS_LICENSE" > "$VENDOR/qjs-LICENSE.txt"
 fi
@@ -601,10 +607,10 @@ if [ "$NOTICE_ONLY" = 1 ]; then
     FFMPEG_LICENSE="$(cat "$FFMPEG_LICENSE_FILE")"
     FFMPEG_README="$(cat "$FFMPEG_README_FILE")"
 else
-    FFMPEG_LICENSE="$(curl -fsSL -A "$UA" "$(download_url "$FFMPEG_REPO" "$FFMPEG_TAG" "$FFMPEG_BASE.LICENSE")")" \
+    FFMPEG_LICENSE="$(curl -fsSL -A "$UA" $CURL_META "$(download_url "$FFMPEG_REPO" "$FFMPEG_TAG" "$FFMPEG_BASE.LICENSE")")" \
         || die "could not download $FFMPEG_BASE.LICENSE"
     printf '%s\n' "$FFMPEG_LICENSE" > "$FFMPEG_LICENSE_FILE"
-    FFMPEG_README="$(curl -fsSL -A "$UA" "$(download_url "$FFMPEG_REPO" "$FFMPEG_TAG" "$FFMPEG_BASE.README")")" \
+    FFMPEG_README="$(curl -fsSL -A "$UA" $CURL_META "$(download_url "$FFMPEG_REPO" "$FFMPEG_TAG" "$FFMPEG_BASE.README")")" \
         || die "could not download $FFMPEG_BASE.README"
     printf '%s\n' "$FFMPEG_README" > "$FFMPEG_README_FILE"
 fi
