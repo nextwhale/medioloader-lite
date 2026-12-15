@@ -260,7 +260,7 @@ check_package_tree() {
     for candidate in "$res"/bin/ffmpeg-*; do
         [ -f "$candidate" ] || continue
         case "$candidate" in
-            *.version | *.sha256 | *.sha256.source) continue ;;
+            *.version | *.selfreport | *.sha256 | *.sha256.source) continue ;;
         esac
         ffmpeg_bins=$((ffmpeg_bins + 1))
         expected="$(cat "$candidate.version" 2>/dev/null || true)"
@@ -268,14 +268,20 @@ check_package_tree() {
             || die "$label: $(basename "$candidate") has no .version marker beside it"
         if out="$("$candidate" -hide_banner -version 2>/dev/null)"; then
             first="${out%%$'\n'*}"
-            want="${expected#b}"
+            # Prefer what the fetcher read off the binary itself: an upstream
+            # release tag can be rebuilt with another version inside it, which
+            # is exactly what eugeneware/ffmpeg-static did to its b6.1.1 Linux
+            # assets (they report 7.0.2-static).
+            selfreport="$(cat "$candidate.selfreport" 2>/dev/null || true)"
+            want="${selfreport:-${expected#b}}"
+            marker="$(basename "$candidate").$([ -n "$selfreport" ] && printf selfreport || printf version)"
             case "$first" in
                 "ffmpeg version $want"*) ;;
                 *)
-                    die "$label: $(basename "$candidate") reports '$first' but $(basename "$candidate.version") says '$expected'"
+                    die "$label: $(basename "$candidate") reports '$first' but $marker says '$want'"
                     ;;
             esac
-            ok "$label: $(basename "$candidate") reports version $want, matching its .version"
+            ok "$label: $(basename "$candidate") reports version $want, matching its $marker"
         else
             skip "$label: $(basename "$candidate") cannot run on this host; its version is not re-checked here"
         fi

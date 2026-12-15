@@ -556,8 +556,19 @@ fi
 
 FFMPEG_REPORT=""
 FFMPEG_LICENSE_TERMS=""
+FFMPEG_SELFREPORT=""
 if FFMPEG_OUT="$("$OUT/$FFMPEG_TARGET" -hide_banner -version 2>/dev/null)"; then
     FFMPEG_REPORT="$(printf '%s\n' "$FFMPEG_OUT" | awk '/^ffmpeg version/ || /^configuration:/ { print }')"
+    # What the binary itself says, beside it, so a package can be checked
+    # against the bytes it carries rather than against a release tag that
+    # upstream may have rebuilt. `eugeneware/ffmpeg-static`'s b6.1.1 assets
+    # have been seen to report 7.0.2-static on Linux.
+    FFMPEG_SELFREPORT="$(printf '%s\n' "$FFMPEG_OUT" | awk '/^ffmpeg version/ { print $3; exit }')"
+    if [ -n "$FFMPEG_SELFREPORT" ]; then
+        printf '%s\n' "$FFMPEG_SELFREPORT" > "$OUT/$FFMPEG_TARGET.selfreport"
+        [ "${FFMPEG_SELFREPORT%%-*}" = "${FFMPEG_TAG#b}" ] \
+            || log "ffmpeg: $FFMPEG_TARGET reports $FFMPEG_SELFREPORT, not the $FFMPEG_TAG it was fetched as"
+    fi
     case "$FFMPEG_OUT" in
         *--enable-version3*) FFMPEG_LICENSE_TERMS='GPLv3 (this build configures --enable-gpl together with --enable-version3)' ;;
         *--enable-gpl*) FFMPEG_LICENSE_TERMS='GPLv2+ (this build configures --enable-gpl)' ;;
