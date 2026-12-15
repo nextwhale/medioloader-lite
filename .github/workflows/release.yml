@@ -27,7 +27,7 @@ env:
 jobs:
   check:
     name: fmt, clippy, test and nsh check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -73,17 +73,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # GitHub retired the macOS 13 and 14 runners; macOS 15 is the oldest
+        # image left, and its Intel label is the -intel / -large suffix.
         include:
-          - runner: macos-13
+          - runner: macos-15-intel
             target: macos
             arch: x86_64
-          - runner: macos-14
+          - runner: macos-15
             target: macos
             arch: arm64
           - runner: windows-latest
             target: windows
             arch: x86_64
-          - runner: ubuntu-latest
+          - runner: ubuntu-24.04
             target: linux
             arch: x86_64
     steps:
