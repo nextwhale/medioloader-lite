@@ -188,7 +188,12 @@ jobs:
           xattr -cr "$app"
           codesign --force --deep --sign - "$app"
           codesign --verify --strict "$app"
-          rm -f dist/MedioLoader-Lite-"$version"-macos-*.tar.gz
+          # Everything `nsh package` wrote besides our own asset is build noise, and
+          # nsh has grown new outputs since this file was written (its own tar.gz,
+          # then a Windows .zip, -setup.exe and .iss). check-artifacts refuses any
+          # name it does not know, so the rule is by shape, not by enumeration. The
+          # staged app directory stays: it is a directory, not a file.
+          find dist -maxdepth 1 -type f ! -name "${ASSET_NAME}-*" -delete
           COPYFILE_DISABLE=1 tar -czf "dist/${ASSET_NAME}-$version-macos-$platform_arch.tar.gz" \
             -C dist "MedioLoader Lite.app"
           dmgroot="dist/dmg-root"
@@ -232,13 +237,11 @@ jobs:
           if (-not (Test-Path $gpl)) { throw "missing $gpl" }
           Copy-Item $source[0].FullName, $gpl (Join-Path $dir "vendor") -Force
           Get-ChildItem (Join-Path $dir "vendor")
-          # `nsh package --target windows` also writes a `MedioLoader Lite-setup.exe`
-          # installer next to the directory. This release ships the archive the
-          # README describes and the updater manifest expects, so the installer is
-          # not an asset: check-artifacts rejects any name it does not know.
-          Remove-Item "dist/MedioLoader Lite.zip" -Force -ErrorAction SilentlyContinue
-          Remove-Item "dist/MedioLoader Lite-setup.exe" -Force -ErrorAction SilentlyContinue
-          Remove-Item "dist/MedioLoader-Lite-*-windows-x86_64.zip" -Force -ErrorAction SilentlyContinue
+          # Keep only our own assets: nsh writes its own zip, an Inno Setup script
+          # and the installer it builds from it beside the directory, and this
+          # release ships the archive the README describes and the update manifest
+          # expects. Same shape rule as the other two platforms.
+          Get-ChildItem dist -File | Where-Object { $_.Name -notlike "${env:ASSET_NAME}-*" } | Remove-Item -Force
           Compress-Archive -Path $dir -DestinationPath "dist/${env:ASSET_NAME}-$version-windows-x86_64.zip" -Force
 
       - name: Add the components, the corresponding source and the licenses (Linux)
@@ -258,7 +261,7 @@ jobs:
             cp "$file" "$dir/vendor/"
           done
           ls -l "$dir/vendor"
-          rm -f "dist/MedioLoader Lite.tar.gz" dist/MedioLoader-Lite-*-linux-x86_64.tar.gz
+          find dist -maxdepth 1 -type f ! -name "${ASSET_NAME}-*" -delete
           tar -czf "dist/${ASSET_NAME}-$version-linux-x86_64.tar.gz" -C dist "MedioLoader Lite"
 
       # The publish job repeats the archive checks on Linux; running them here
