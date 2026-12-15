@@ -122,13 +122,24 @@ fn an_update_that_cannot_be_installed_offers_the_release_page() {
         !screen.matches("id:about-download").unwrap(),
         "no in-app download when the result could not be installed"
     );
-    // The test binary is not inside a `.app`, so its own blocker is the
-    // development-build sentence.
-    assert!(
-        screen.shows("This copy is a development build, so it can't update itself."),
-        "the blocker reason is missing: {:?}",
-        screen.texts()
-    );
+    // The development-build sentence is macOS's rule: only there is an
+    // unpackaged copy unable to replace itself (`updater::install_blocker`). On
+    // Windows and Linux the same copy installs over the directory the runtime
+    // owns, so the page has nothing to explain - and the release action above
+    // comes from the stored `can_install`, not from this gate.
+    if cfg!(target_os = "macos") {
+        assert!(
+            screen.shows("This copy is a development build, so it can't update itself."),
+            "the blocker reason is missing: {:?}",
+            screen.texts()
+        );
+    } else {
+        assert!(
+            !screen.shows("This copy is a development build, so it can't update itself."),
+            "an unpackaged Linux or Windows copy is not blocked: {:?}",
+            screen.texts()
+        );
+    }
 
     drop(app);
     fs::remove_dir_all(dir).unwrap();
