@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Launch with a saved theme and language, and the two notices a launch can
 //! put on screen (plan Task 19).
 //!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The app's own views (spec §6.1): the browser shell here, the media panel
 //! (Task 15), the download sidebar (Task 16) and settings (Task 17) beside it.
 

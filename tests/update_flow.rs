@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The About page's own-update states, through the real `App` (spec §10).
 //!
 //! The only input is a seeded `update.json`: a previous signed check's result

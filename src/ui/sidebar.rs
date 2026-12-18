@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The download sidebar: the 320-wide right column, its filters, one row per
 //! task, and the collapsed form the「≡」button leaves behind (spec §5.3, plan
 //! Task 16).

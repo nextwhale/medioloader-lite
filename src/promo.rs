@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The professional-version card's decision (spec §8.1, plan Task 13): which
 //! kind of card a page earns, whether it may open at all, and what showing one
 //! records.

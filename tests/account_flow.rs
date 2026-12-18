@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The account surface, mounted (spec §12): a login wall names a browser, the
 //! real import argv runs against a stand-in media library, the panel reports
 //! the count, and 「清除登录状态」 removes the jar. A failing read shows its one

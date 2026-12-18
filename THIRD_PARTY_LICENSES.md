@@ -1,6 +1,6 @@
 # Third-party licenses
 
-MedioLoader Lite is licensed under Apache-2.0 (see `LICENSE`). It
+MedioLoader Lite is licensed under GPL-3.0 (see `LICENSE`). It
 distributes the unmodified programs below as separate executables in its
 application package. Each is launched as a child process; none is linked
 into, embedded in, or otherwise combined with MedioLoader Lite's own
@@ -25,10 +25,10 @@ source" under yt-dlp).
 
 | | |
 |---|---|
-| Upstream release | <https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/tag/2026.12.10.232943> |
+| Upstream release | <https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/tag/2026.12.14.235905> |
 | Upstream asset | `yt-dlp_macos` |
 | Packaged as | `yt-dlp-macos-x86_64` (installed as `yt-dlp`) |
-| SHA-256 | `448b5df0a29ca45b07b951492fb644fc410e5d92ae4dea413cff84a1a4a98ca1` |
+| SHA-256 | `879ce4b1db1d869634a06e987c1f0966815e167152aa7e1b3c1feeb057ec0e12` |
 | SHA-256 established by | verified upstream (SHA2-256SUMS) |
 | License | yt-dlp source: Unlicense (text below); the official executable additionally contains GPL-licensed components (listed below) |
 
@@ -44,7 +44,7 @@ components is reproduced in the appendix "GNU General Public License v3".
 Upstream publishes no ready-made third-party license file in its releases; it
 generates one at build time from the dependency table in
 `devscripts/generate_third_party_licenses.py`. The GPL-family entries of
-that table, read out of this release's source tarball (`2026.12.10.232943`):
+that table, read out of this release's source tarball (`2026.12.14.235905`):
 
 | Component | License | Upstream note |
 |---|---|---|
@@ -64,8 +64,8 @@ keeps it in `build/vendor/`:
 
 | | |
 |---|---|
-| Archive | `build/vendor/yt-dlp-2026.12.10.232943.tar.gz` |
-| SHA-256 | `fb6b292a35c6617f09e93a5f55919ea2089836871be84ff1b33ca3c48ba9c19b` |
+| Archive | `build/vendor/yt-dlp-2026.12.14.235905.tar.gz` |
+| SHA-256 | `050ebc228b8fd81c86b5da223869ebe73059514935f83f6ebac71faf6f936998` |
 | SHA-256 established by | verified upstream (release page digest) |
 
 Every release package carries that exact archive inside itself, so yt-dlp's source

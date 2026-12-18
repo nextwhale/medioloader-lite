@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! What the user chose, and how it survives a restart (spec §6.2, §8.1,
 //! §11, §14).
 //!

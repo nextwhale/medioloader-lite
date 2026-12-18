@@ -45,7 +45,7 @@
 | G6 | 设置 | 下载目录**固定在系统「下载」下的 `MedioLoader Lite/`,不可改**(业主 2026-12-14 定,因此也没有迁移这一项)、搜索引擎、自动嗅探、语言、主题;另有「释放空间」。**没有**「MP4 兼容转码」——本版不做转码;字幕开关也不做(字幕按 §7.3 跟随用户语言,默认开) |
 | G7 | 组件更新 | 媒体解析库 / 脚本引擎 / 合并工具 三行，从各自 GitHub Release 检查并下载，界面有手动"下载更新"按钮（§9） |
 | G8 | 应用自更新 | 直接对比本仓库 GitHub Releases（§10） |
-| G9 | 多语言 | 内置 en（默认+回退）与 zh-CN；框架级 i18n，后续语言是纯文案工作（§11） |
+| G9 | 多语言 | 内置 en（默认+回退）、zh-CN/zh-Hans 与 fr、pt、es、ja、ko、ar、hi、vi、id 共 11 门；框架级 i18n，加语言是纯文案工作（§11） |
 | G10 | 深浅色 | 跟随系统 / 强制浅色 / 强制深色，运行时切换；**默认浅色**，工具栏 ⚙ 左侧一个图标按钮一键浅⇄深（§11） |
 | G11 | 账号导入 | 一键把已有浏览器里的登录态导成 cookie 文件喂给下载器（YouTube 为主，Instagram / X 亦受益）（§12） |
 | G12 | 站点白名单 | 7 站：YouTube、TikTok、X、Instagram、Twitch、Vimeo、Reddit；**只下当前这一条**，批量 / 列表 / 频道 / 直播一律不做（§7.1、§7.6） |
@@ -63,7 +63,7 @@
 Rust + **Native Shell（nsh）**，用 `nsh init --template rust` 的全 Rust 模板：UI、状态、逻辑都是 Rust（`nsh_core` / `nsh_base`），**不引入 QuickJS、不写一行产品 TSX**。理由：界面朴素、无 Web 前端产物可被搬走，且业务逻辑本来就在 Rust。
 
 - nsh 版本钉在 `nsh.json`：`"nsh": ">=0.9, <0.10"`。它是 pre-1.0，API 会变，必须锁。
-- nsh 本身 Apache-2.0（Longbridge），与本项目的 Apache-2.0 兼容。
+- nsh 本身 Apache-2.0（Longbridge）；本项目以 GPL-3.0 发布，Apache-2.0 许可的运行时与 GPL-3.0 应用兼容（nsh 作为库被链接，不构成反向侵权）。
 
 ### 3.2 平台下限（nsh 决定，不是我能选的）
 
@@ -75,7 +75,7 @@ Rust + **Native Shell（nsh）**，用 `nsh init --template rust` 的全 Rust �
 
 ### 3.3 许可与分发
 
-- 我们的代码 Apache-2.0（`LICENSE` + 每文件头注释 + `NOTICE`）。
+- 我们的代码 **GPL-3.0**（`LICENSE` 全文 + 每文件 `SPDX-License-Identifier: GPL-3.0-only` 头 + `NOTICE`）。
 - 内置的 yt-dlp **官方单文件可执行**内含 PyInstaller 打包的 GPLv3+ 代码（yt-dlp 源码本身是 Unlicense）；ffmpeg 静态构建同样带 GPL 组件。处理办法：以**独立子进程二进制聚合分发**（我们的程序通过 argv 调用它们，不链接、不修改、不内嵌进我们的可执行文件），随包与 README 提供 `THIRD_PARTY_LICENSES.md`，列明各二进制的来源 release、版本、许可证与获取源码的途径。这是 yt-dlp GUI 类项目的通行做法。
 - `THIRD_PARTY_LICENSES.md` 由 `scripts/fetch-components.sh` 在抓二进制时**自动生成**（上游 repo、tag、资产名、sha256、许可证来源），人工维护必然过期。ffmpeg-static 的资产旁就带 `<name>.LICENSE`，直接取用。
 - **不内置 `ffprobe`**（ffmpeg-static 没有这个资产，实测 b6.1.1 只有 `ffmpeg-*`；yt-dlp 把它列为"强烈推荐"而非必需）：MP4 兼容检测改为解析 `ffmpeg -hide_banner -i <file>` 的 stderr 流信息，少一个二进制、少一条许可链。
@@ -171,7 +171,7 @@ src/
   store/            settings.json / tasks.json / 最近访问 的原子读写
 ```
 
-### 6.2 磁盘位置（`nsh_core::data_dir()`，即各平台规范目录：`~/Library/Application Support/com.medioloader.lite`、`%APPDATA%\com.medioloader.lite`、`$XDG_DATA_HOME/...`）
+### 6.2 磁盘位置（`nsh_core::data_dir()`，即各平台规范目录下的本应用自己的目录：`~/Library/Application Support/Medioloader-lite`、`%APPDATA%\Medioloader-lite`、`$XDG_DATA_HOME/Medioloader-lite`；旧版的 `com.medioloader.lite` 目录在首次启动时整体改名搬过来）
 
 ```
 settings.json      设置（原子写：临时文件 + rename）
@@ -396,8 +396,8 @@ yt-dlp -J --ignore-config --skip-download
 
 ## 11. 多语言与主题
 
-- 语言：**en 为默认与回退，zh-CN 第二**。`locales/en.yml`、`locales/zh-CN.yml`（`_version: 1`，分文件便于社区加语言）。加一门语言 = 加一个文件 + `nsh.json` 的 `locales: ["zh-CN"]`（决定 Intl 格式化数据）。
-- 选择：工具栏地球（下拉：跟随系统 / English / 简体中文）+ 设置里同样一项。`set_locale(None)` 回到跟随系统；`t!` 是响应式的，切语言不重启。
+- 语言：**en 为默认与回退，zh-CN 第二**。`locales/<tag>.yml` 各一门语言（`_version: 1`，分文件便于社区加语言）：en、zh-CN、zh-Hans、fr、pt、es、ja、ko、ar、hi、vi、id。加一门语言 = 加一个文件 + `nsh.json` 的 `locales` 里列上它（决定 Intl 格式化数据）。
+- 选择：设置 → 外观 的语言一行（跟随系统 + 11 门语言，标签用各自母语写法）。`set_locale(None)` 回到跟随系统；`t!` 是响应式的，切语言不重启。
 - 文案纪律：所有面向用户的字符串走 `t!`，**主进程/后台线程里产生的错误文本也要走 `t!`**（专业版在这点上翻了车：主进程里硬编码中文）。缺 key 时框架会显示 `<locale>.<key>`，所以 `nsh check` 阶段就能发现漏翻。
 - 主题：`set_color_scheme` 提供三档（跟随系统 / 浅色 / 深色），**默认浅色**；颜色一律 `AdaptiveColor::rgb(light, dark)` 或 theme token，不允许写死色值。工具栏 ⚙ 左侧的图标按钮一键切换（浅→深、深→浅、跟随系统→钉成深色），设置页仍可显式选三档。引擎没有"读当前系统方案"的出口（`set_color_scheme` 只写不读），所以按钮的图标只表示**按下之后会切到哪一档**，不声称反映当前像素。
 - 时间/大小/速度格式化：`Intl` + `locale()`，跟随当前语言。

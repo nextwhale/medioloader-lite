@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Importing the sign-in a browser already holds (spec §12.1) plus the
 //! `cookies.txt` fallback that can save any platform (spec §12.2).
 //!

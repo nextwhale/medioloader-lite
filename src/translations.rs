@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Locating the app's compiled translation table for a direct `cargo run`.
 //!
 //! nsh writes `locales/` out as `.nsh/rust/translations.json`, and `t!` reads

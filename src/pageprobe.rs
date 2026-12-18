@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The page media probe: the script injected into every tab, and the Rust side
 //! of its counting rule (spec §8.1.2, plan Task 12).
 //!

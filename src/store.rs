@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Atomic JSON files in the app's data directory (spec §6.2): a reader that
 //! never panics on a hostile disk state, and a writer that no crash can
 //! leave half-written.

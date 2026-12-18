@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The first-run notice and the appearance restored before the first frame
 //! (spec §11, §14; plan Task 19).
 //!

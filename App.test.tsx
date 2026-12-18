@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 
 // The Rust root tested from TypeScript: `nsh test` runs this file in a
 // headless runner it builds with the crate, and `open(".")` starts the root

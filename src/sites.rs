@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The seven sites this app knows, and the shape of a page on them: one
 //! item, a list, or nothing we handle (spec §7.1, §7.6, §8.1). Three of
 //! the seven ([`Site::FREE`]) download on this build; the other four are

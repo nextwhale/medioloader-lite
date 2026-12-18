@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Reading `yt-dlp -J` dumps into the format list the panel offers, plus the
 //! page-level cache that keeps a sniff from running twice (spec §7.2, §6.2).
 

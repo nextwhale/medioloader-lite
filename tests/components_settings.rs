@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The settings page's component section, through the real `App`.
 //!
 //! Spec §9.2 puts 媒体解析库 / 脚本引擎 / 合并工具 in 设置 → 组件, two manual

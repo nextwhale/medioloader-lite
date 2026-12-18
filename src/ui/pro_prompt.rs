@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The pro-version confirmation (spec §5.2's free tier, §8.3's link rules).
 //!
 //! One small modal, mounted by `App` over the shell like [`crate::ui::first_run`]'s

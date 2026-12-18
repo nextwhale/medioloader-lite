@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The download queue: what is waiting, what is running, what each task's last
 //! twenty lines said, and how all of that survives a restart (spec §7.4–§7.5).
 //!

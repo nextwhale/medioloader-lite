@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! One line of the media library's output, turned into something the queue can
 //! use (spec §7.4). The progress bar, the destination path, the merge and audio
 //! extraction notices all arrive as text; nothing here shells out or touches a

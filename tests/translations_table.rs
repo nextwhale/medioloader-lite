@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The table `t!` actually reads, against the catalogues it was built from.
 //!
 //! The owner's report ("界面显示的是 key") was this file being stale: nsh

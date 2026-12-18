@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! First-screen metadata, before the media library has said anything
 //! (spec §7.2 step 1): the panel's title, author and thumbnail in well under
 //! a second, so the user never faces an empty panel while `-J` takes its

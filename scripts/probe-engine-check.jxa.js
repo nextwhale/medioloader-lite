@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: GPL-3.0-only */
 /*
  * Real-engine check for the page media probe (plan Task 12 Step 3, review item 5b).
  *

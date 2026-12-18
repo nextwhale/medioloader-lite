@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Task 15's panel, mounted: what a 「媒体」 press actually puts on screen.
 //!
 //! The panel's own unit tests judge its state machine; these judge the app. A

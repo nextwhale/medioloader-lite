@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! What happens to a finished download's name: sanitized and unique before the
 //! library runs, corrected to the suffix its own bytes demand after it ran,
 //! and the "your player will not open this" notice that stands in for the

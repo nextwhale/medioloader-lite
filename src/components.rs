@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The three binaries the app bundles and where they live once unpacked
 //! (spec §9.1).
 //!

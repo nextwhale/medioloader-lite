@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping MedioLoader Lite. This project is Apache-2.0, has no backend and no telemetry, and its scope is
+Thanks for helping MedioLoader Lite. This project is GPL-3.0, has no backend and no telemetry, and its scope is
 deliberately narrow: seven video sites, one video at a time, no transcoding. Changes that widen that scope (a new
 site, batch downloads, a hosted service) belong to the commercial edition and need the maintainer's agreement first.
 

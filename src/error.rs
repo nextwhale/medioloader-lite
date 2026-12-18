@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The user-facing error kinds (spec §7.4): every failure the downloader or
 //! the sniffer can hit collapses into one of five sentences, so the panel and
 //! the sidebar never show a tool name.
