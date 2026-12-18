@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The app's single-point constants (spec §17, §8.2, §7.5, §7.2).
 //!
 //! Anything the product might want to change without a code search lives
@@ -8,6 +8,13 @@
 /// The application id: the directory of its data, and what the platform
 /// knows it by (`nsh.json` `"id"`).
 pub const APP_ID: &str = "com.medioloader.lite";
+
+/// The product's name, as the window title, the About panel's heading and
+/// the folder finished downloads land in: the system's Downloads under this
+/// name — `~/Downloads/{AppName}/`, and `%USERPROFILE%\Downloads\{AppName}\`
+/// on Windows (spec §6.2). A test keeps it equal to `nsh.json`'s `"name"`,
+/// so the folder follows a rename.
+pub const APP_NAME: &str = "MedioLoader Lite";
 
 /// The professional site's URL, without a trailing slash: every link built
 /// from it appends its own `/?utm_...` (spec §8.3, §8.5). A placeholder
@@ -53,6 +60,13 @@ pub const SNIFF_CACHE_TTL_SECS: u64 = 600;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_app_name_is_the_manifest_name() {
+        let manifest: serde_json::Value =
+            serde_json::from_str(include_str!("../nsh.json")).expect("nsh.json parses");
+        assert_eq!(manifest["name"].as_str(), Some(APP_NAME));
+    }
 
     #[test]
     fn pro_site_url_is_https_and_has_no_trailing_slash() {

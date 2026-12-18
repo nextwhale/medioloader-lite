@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The media panel: the one place under the「媒体」button that shows the
 //! clarity grid, the professional-version card, or a failure (spec §5.2, §7.2,
 //! §8.2, plan Task 15).
@@ -84,6 +84,12 @@ pub const ANCHOR_OFFSET: f32 = 8.0;
 
 /// How much of the window's height the floating panel may take (spec §5.2).
 pub const MAX_HEIGHT_RATIO: f32 = 0.62;
+
+/// The float's stacking order (`ui/shell.rs`'s `body` mounts the panel **before**
+/// the downloads column, so document order alone buries it under that list):
+/// above every shell column and the collapsed bubble (20), below the settings
+/// page (30), which is a full-window takeover.
+pub const PANEL_Z_INDEX: i32 = 25;
 
 /// Buttons per row in the clarity grid (spec §5.2).
 pub const GRID_COLUMNS: usize = 3;
@@ -1387,13 +1393,20 @@ fn panel_view_within(
         .border_color(move || theme().border)
         .rounded(move || theme().radius)
         .child(
-            // The head: Auto, the panel's name, ✕ (spec §5.2).
+            // The head: the panel's name, then the switch and「自动」, then ✕
+            // (spec §5.2).
             view()
                 .flex_row()
                 .items_center()
-                .gap(px(4.0))
+                .gap(px(6.0))
                 .px(px(BODY_PADDING))
                 .py(px(8.0))
+                .child(
+                    text(move || t!("panel.title"))
+                        .flex_1()
+                        .text_size(px(11.0))
+                        .text_color(move || theme().muted_foreground),
+                )
                 .child(
                     view()
                         .flex_row()
@@ -1402,17 +1415,6 @@ fn panel_view_within(
                         .test_id("panel-auto")
                         .window_drag(false)
                         .on_press(move || auto_toggle())
-                        .child(
-                            text(move || t!("panel.auto"))
-                                .text_size(px(11.0))
-                                .text_color(move || {
-                                    if auto {
-                                        theme().foreground
-                                    } else {
-                                        theme().muted_foreground
-                                    }
-                                }),
-                        )
                         .child(
                             view()
                                 .w(px(20.0))
@@ -1428,13 +1430,18 @@ fn panel_view_within(
                                         .rounded_full()
                                         .bg(move || theme().popover),
                                 ),
+                        )
+                        .child(
+                            text(move || t!("panel.auto"))
+                                .text_size(px(11.0))
+                                .text_color(move || {
+                                    if auto {
+                                        theme().foreground
+                                    } else {
+                                        theme().muted_foreground
+                                    }
+                                }),
                         ),
-                )
-                .child(
-                    text(move || t!("panel.title"))
-                        .flex_1()
-                        .text_size(px(11.0))
-                        .text_color(move || theme().muted_foreground),
                 )
                 .child(
                     text("✕")
@@ -1532,6 +1539,7 @@ pub fn panel_slot(state: &PanelState, on: &PanelEvents, media_button: &ElementRe
             let _ = media_button;
             view()
                 .absolute()
+                .z_index(PANEL_Z_INDEX)
                 .top(px(top))
                 .right(px(right))
                 .w(px(width))

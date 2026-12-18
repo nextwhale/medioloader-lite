@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The browser shell: the tab strip, the toolbar, the address bar and the
 //! content area the tabs' web views live in (spec §5.1, plan Task 14).
 //!
@@ -1502,6 +1502,17 @@ pub fn shell(state: ShellState, slots: ShellSlots) -> AnyElement {
             // Fresh date on every render of the dot (R14 P1#1).
             badge_now(&tab, &settings, &deny, &clock)
         };
+        // The tasks the queue has not finished with — spec §5.1's `[≡ 5]`.
+        let active = move || {
+            downloads.with(|downloads| {
+                downloads
+                    .iter()
+                    .filter(|task| {
+                        matches!(task.state, TaskState::Pending | TaskState::Downloading)
+                    })
+                    .count()
+            })
+        };
 
         view()
             .h(px(42.0))
@@ -1602,33 +1613,70 @@ pub fn shell(state: ShellState, slots: ShellSlots) -> AnyElement {
                     ),
             )
             .child(
-                text(move || {
-                    let count = downloads.with(|downloads| {
-                        downloads
-                            .iter()
-                            .filter(|task| {
-                                matches!(task.state, TaskState::Pending | TaskState::Downloading)
+                // The downloads-list entry (spec §5.3). A bare `≡ 0` in the
+                // corner reads as decoration, so this is a box like the media
+                // buttons beside it — border, padding, hover — and the count
+                // gets a pill that takes the primary colour while tasks move.
+                // Open sidebar: accent fill, primary border.
+                view()
+                    .test_id("sidebar-toggle")
+                    .flex_row()
+                    .items_center()
+                    .gap(px(6.0))
+                    .px(px(10.0))
+                    .py(px(6.0))
+                    .rounded(move || theme().radius)
+                    .border(px(1.0))
+                    .border_color(move || {
+                        if sidebar_open.get() {
+                            theme().primary
+                        } else {
+                            theme().border
+                        }
+                    })
+                    .bg(move || {
+                        if sidebar_open.get() {
+                            theme().accent
+                        } else {
+                            theme().muted
+                        }
+                    })
+                    .label(move || t!("shell.downloads.count", count = active()).to_string())
+                    .window_drag(false)
+                    .hover(|style| style.bg(move || theme().accent))
+                    .active(|style| style.bg(move || theme().primary))
+                    .on_press(move || sidebar_open.update(|open| *open = !*open))
+                    .child(
+                        text("≡")
+                            .text_size(px(15.0))
+                            .text_color(move || theme().foreground),
+                    )
+                    .child(
+                        view()
+                            .flex_row()
+                            .items_center()
+                            .justify_center()
+                            .px(px(6.0))
+                            .rounded_full()
+                            .bg(move || {
+                                if active() > 0 {
+                                    theme().primary
+                                } else {
+                                    theme().border
+                                }
                             })
-                            .count()
-                    });
-                    format!("≡ {count}")
-                })
-                .label(move || {
-                    let count = downloads.with(|downloads| {
-                        downloads
-                            .iter()
-                            .filter(|task| {
-                                matches!(task.state, TaskState::Pending | TaskState::Downloading)
-                            })
-                            .count()
-                    });
-                    t!("shell.downloads.count", count = count).to_string()
-                })
-                .px(px(8.0))
-                .text_size(px(12.0))
-                .text_color(move || theme().foreground)
-                .window_drag(false)
-                .on_press(move || sidebar_open.update(|open| *open = !*open)),
+                            .child(
+                                text(move || active().to_string())
+                                    .text_size(px(12.0))
+                                    .text_color(move || {
+                                        if active() > 0 {
+                                            theme().primary_foreground
+                                        } else {
+                                            theme().muted_foreground
+                                        }
+                                    }),
+                            ),
+                    ),
             )
     };
 
@@ -1791,7 +1839,10 @@ pub fn shell(state: ShellState, slots: ShellSlots) -> AnyElement {
     // Task 16's column: the slot was declared with `ShellSlots` but nothing in
     // the shell read it, so the download column never reached the content row.
     // It mounts after the panel on both layouts: the column is fixed-width, and
-    // the web view's `flex_1` narrows instead of being covered (spec §5.3).
+    // the web view's `flex_1` narrows instead of being covered (spec §5.3). On
+    // the overlay layout the float still lands **above** it — the panel's box
+    // carries [`PANEL_Z_INDEX`](crate::ui::panel::PANEL_Z_INDEX), so an open
+    // list never hides the media that was just detected.
     if let Some(sidebar) = slots.sidebar {
         body = body.child(sidebar);
     }

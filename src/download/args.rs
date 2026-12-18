@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The argv of one download (spec §7.3). Nothing here shells out: the result
 //! is a `Vec<String>` the caller hands to `proc::spawn`, so a path with spaces
 //! or Chinese characters stays one argument and is never quoted (spec §3.3).
@@ -31,8 +31,8 @@ pub struct DownloadSpec {
     pub page_url: String,
     /// The format row clicked in the panel (Task 6).
     pub format: MediaFormat,
-    /// The finished file's directory: the fixed `Downloads/MedioLoader Lite/`
-    /// the caller resolved (spec §6.2).
+    /// The finished file's directory: the fixed `Downloads/{AppName}/` the
+    /// caller resolved (spec §6.2).
     pub out_dir: PathBuf,
     /// The file's name without its extension, already made unique (collision
     /// suffix applied) and **sanitised** by the caller: no path separators (a
