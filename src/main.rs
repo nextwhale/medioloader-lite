@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Runs the Rust application directly on the machine's native backend.
 //!
 //! Every entry mounts the same root with the app's translation table
@@ -39,12 +39,34 @@ fn main() -> impl std::process::Termination {
              or the UI shows translation keys."
         ),
     }
+    // The app keeps its files in its own directory, not in the one the
+    // engine's default gives it: the apps-data folder under the bundle id,
+    // which is the professional edition's name with `.lite` under it. A
+    // first run after the rename moves the old directory across, so the
+    // settings, the task list and the downloaded components come along.
+    let data_dir = nsh_app_medioloader_lite::datadir::data_dir();
+    if let (Some(new_dir), Some(legacy_dir)) = (
+        data_dir.as_deref(),
+        nsh_app_medioloader_lite::datadir::legacy_data_dir(),
+    ) {
+        match nsh_app_medioloader_lite::datadir::migrate_legacy_data_dir(new_dir, &legacy_dir) {
+            Ok(true) => log::info!(
+                "moved the data dir from {} to {}",
+                legacy_dir.display(),
+                new_dir.display()
+            ),
+            Ok(false) => {}
+            Err(error) => log::warn!("could not move the data dir: {error}"),
+        }
+    }
+
     platform::run_app(
         platform::AppSource::Rust(root),
         platform::AppOptions {
-            title: "MedioLoader Lite".to_owned(),
+            title: nsh_app_medioloader_lite::cfg::APP_NAME.to_owned(),
             size: (1280, 800),
             app_id: nsh_app_medioloader_lite::cfg::APP_ID.to_owned(),
+            data_dir,
             ..Default::default()
         },
     )
