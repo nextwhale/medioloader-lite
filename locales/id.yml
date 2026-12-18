@@ -1,0 +1,264 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: OK
+  cancel: Batal
+
+components:
+  resolver: Pengurai media
+  engine: Mesin skrip
+  muxer: Alat muxing
+
+panel:
+  title: Pemindaian media
+  auto: Otomatis
+  detecting: Mendeteksi…
+  rescan: Pindai lagi
+  download: Unduh
+  audio: Audio saja
+  merge: Trek audio ikut digabungkan
+  empty: Tidak ada media yang bisa diunduh di halaman ini
+  update_library: Perbarui pustaka media
+  import_account: Impor login
+  get_pro: Dapatkan MedioLoader Pro
+
+promo:
+  cta: Unduh MedioLoader Pro secara gratis
+  title: Situs ini menawarkan video
+  detected: Ditemukan %{count} alamat media di halaman ini
+  detected_many: Banyak alamat media ditemukan di halaman ini
+  line: Video di situs ini bisa diunduh gratis dengan %{pro} Pro.
+  sub: Pro memindai dan mengunduh massal m3u8 / mp4 di %{sites}+ situs.
+  batch:
+    line: Ingin mengunduh satu saluran atau koleksi sekaligus?
+    sub: '%{pro} Pro mengunduh saluran, playlist, dan koleksi secara massal.'
+
+pro:
+  prompt:
+    title: Hanya versi Pro yang mendukung ini
+    resolution: Unduhan dengan resolusi ini butuh MedioLoader Pro. Unduh sekarang?
+    site: Unduhan dari situs ini butuh MedioLoader Pro. Unduh sekarang?
+
+error:
+  network: Masalah jaringan, periksa koneksi Anda lalu coba lagi.
+  needs_login: Video ini mengharuskan Anda login.
+  site_login_required: Situs atau halaman ini mengharuskan Anda login.
+  lib_outdated: Pustaka media sudah usang, perbarui lalu coba lagi.
+  unknown: Terjadi kesalahan, coba lagi.
+
+settings:
+  title: Pengaturan
+  close: Tutup
+  nav:
+    appearance: Tampilan
+    downloads: Unduhan
+    detection: Deteksi
+    components: Komponen
+    storage: Penyimpanan
+    about: Tentang
+  appearance:
+    theme: Tema
+    theme_system: Ikuti sistem
+    theme_light: Terang
+    theme_dark: Gelap
+    language: Bahasa
+    language_system: Ikuti sistem
+    language_en: English
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
+  downloads:
+    folder: Folder unduhan
+    fixed_note: File yang sudah diunduh disimpan di sini.
+    open: Buka folder
+    open_failed: Tidak bisa membuka folder itu. Silakan coba lagi.
+    engine: Mesin pencarian pada bilah alamat
+  detection:
+    auto: Deteksi media secara otomatis
+    auto_note: Saat aktif, halaman dideteksi begitu dibuka dan panel bisa muncul sendiri. Saat nonaktif, tidak ada yang dideteksi sampai Anda menekan Sumber media; panel lalu mendeteksi saat diminta.
+  components:
+    channel: Saluran pembaruan
+    channel_nightly: Nightly
+    channel_stable: Stabil
+    check: Periksa pembaruan
+    download: Unduh pembaruan
+    versions: 'Terpasang %{local} → terbaru %{latest}'
+    never_checked: Belum pernah diperiksa
+    update_available: Versi yang lebih baru tersedia.
+    up_to_date: Versi ini sudah terbaru.
+    no_asset: Belum ada rilis untuk platform ini.
+    check_failed: Tidak bisa menghubungi halaman rilis. Masih menampilkan hasil terakhir.
+    hash_missing: Rilis ini tidak punya checksum untuk file tersebut, jadi tidak bisa diverifikasi dan tidak akan dipasang.
+    last_checked: 'Terakhir diperiksa: %{time}'
+    downloading: Mengunduh…
+    installed: Diperbarui.
+    note: Komponen hanya diunduh saat Anda menekan Unduh pembaruan; tidak ada yang diambil di latar belakang.
+    stopped:
+      no_update: Tidak ada pembaruan untuk diunduh.
+      unverifiable: Rilis ini tidak punya checksum untuk file tersebut, jadi tidak dipasang.
+      download: Unduhan tidak selesai. Silakan coba lagi.
+      bad_sha: File yang diunduh tidak cocok dengan checksum-nya. File dihapus dan versi Anda saat ini dipertahankan.
+      smoke: Build baru tidak mau berjalan, jadi tidak dipasang. Versi Anda saat ini dipertahankan.
+      write: Pembaruan tidak bisa dipasang. Periksa ruang disk yang tersisa lalu coba lagi.
+      restart: Pembaruan sudah siap dan akan dipakai setelah Anda memulai ulang aplikasi.
+  storage:
+    usage: 'Saat ini menggunakan %{size}'
+    clear: Bebaskan ruang
+    note: Ini hanya membebaskan ruang disk. Ini tidak menghapus login maupun data web Anda.
+    done: 'Membebaskan %{size}'
+    failed: Belum bisa membersihkan sekarang. Silakan coba lagi.
+  about:
+    version: 'Versi %{version}'
+    check: Periksa pembaruan
+    licenses: Lihat lisensi
+    licenses_back: Kembali
+    licenses_missing: Tidak bisa membuka file lisensi. Sebagai gantinya, folder aplikasi dibuka.
+    pro: Pelajari MedioLoader Pro
+    checking: Memeriksa…
+    available: 'Versi yang lebih baru %{version} tersedia.'
+    update_not_published: Belum ada pembaruan yang dirilis untuk mesin ini.
+    up_to_date: Anda sudah memakai versi terbaru.
+    download: Unduh pembaruan
+    downloading: 'Mengunduh pembaruan… %{percent}%'
+    ready: 'Versi %{version} sudah diunduh. Mulai ulang untuk memasangnya.'
+    restart: Mulai ulang untuk memasang
+    install_on_quit: Pasang saat keluar
+    open_release: Buka halaman rilis
+    download_failed: Pembaruan tidak terunduh. Periksa koneksi Anda lalu coba lagi.
+    blocked:
+      not_packaged: Salinan ini adalah build pengembangan, jadi tidak bisa memperbarui dirinya sendiri.
+      downloads: Salinan ini berjalan dari Downloads atau Desktop. Pindahkan ke Applications agar bisa memperbarui di tempat, atau buka halaman rilis.
+      disk_image: Salinan ini berjalan dari image disk yang terpasang. Salin ke Applications agar bisa memperbarui di tempat, atau buka halaman rilis.
+      outside: Salinan ini tidak berada di folder Applications, jadi tidak bisa memperbarui dirinya sendiri. Pindahkan ke Applications, atau buka halaman rilis.
+      read_only: Folder salinan ini bersifat hanya-baca, jadi tidak bisa memperbarui dirinya sendiri. Buka halaman rilis sebagai gantinya.
+      no_installation: Salinan ini tidak bisa memperbarui dirinya sendiri. Buka halaman rilis sebagai gantinya.
+
+account:
+  title: Login
+  browser: Peramban
+  import: Impor login
+  importing: Mengimpor…
+  imported: 'Mengimpor %{count} cookie pada %{time}'
+  manual: Impor file cookies.txt…
+  manual_hint: Jika impor dari peramban gagal, ekspor cookies.txt dari peramban itu, lalu pilih file tersebut di sini.
+  quit_hint: Peramban harus benar-benar ditutup sebelum login-nya bisa dibaca.
+  clear: Hapus login
+  cleared: Login dihapus
+  clear_failed: Tidak bisa menghapus login. Pastikan aplikasi bisa menulis ke folder datanya, lalu coba lagi.
+  empty: Tidak ada login YouTube atau Google di file itu.
+  bad_row: 'File itu bukan ekspor cookie peramban: baris %{row} tidak valid.'
+  too_large: File itu jauh terlalu besar untuk menjadi ekspor cookie. Impor saja dari peramban.
+  write_failed: Tidak bisa menyimpan login. Periksa ruang disk yang tersisa lalu coba lagi.
+  file_unreadable: File itu tidak bisa dibuka atau dibaca. Pastikan file-nya ada dan bisa dibuka, lalu coba lagi.
+  sign_in_hint: Versi ini tidak bisa login ke Google dari dalam aplikasi. Untuk mengunduh video yang butuh login, impor dari peramban Anda; untuk menjelajah sambil login di dalam aplikasi, gunakan versi Pro.
+  open_login: Buka login YouTube di peramban Anda
+  failed:
+    not_installed: Tidak ditemukan login untuk peramban ini. Pastikan peramban ini terpasang dan sudah login ke YouTube.
+    browser_running: Peramban ini masih berjalan. Keluarkan sepenuhnya, lalu impor lagi.
+    refused: Sistem menolak membaca login tersebut. Izinkan di System Settings bagian Privasi & Keamanan (Safari juga butuh Akses Disk Penuh), lalu coba lagi.
+    unknown: Impor tidak selesai. Silakan coba lagi sebentar lagi.
+
+sidebar:
+  title: Unduhan
+  collapse: Sembunyikan
+  filter:
+    all: Semua
+    active: Berjalan
+    done: Selesai
+    failed: Gagal
+  clear_done: Bersihkan yang selesai
+  open_folder: Buka folder
+  empty:
+    all: Belum ada yang diunduh
+    active: Tidak ada unduhan yang berjalan
+    done: Belum ada yang selesai
+    failed: Tidak ada yang gagal
+  row:
+    start: Mulai
+    pause: Jeda
+    resume: Lanjutkan
+    retry: Coba lagi
+    play: Putar
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / sekitar %{total}'
+    downloaded: '%{done} terunduh'
+    speed: '%{size}/s'
+    fragments: 'bagian %{index}/%{count}'
+    details: Detail
+    details_note: '%{count} baris keluaran terakhir. Urutannya bukan linimasa.'
+  menu:
+    open: Aksi
+    close: Tutup
+    play: Putar
+    open_folder: Buka folder
+    copy_name: Salin nama file
+    delete: Hapus
+  delete:
+    question: 'Hapus unduhan ini? %{name}'
+    file: Hapus filenya juga
+    confirm: Hapus
+
+shell:
+  new_tab: Tab Baru
+  newtab:
+    recent: Kunjungan terbaru
+    more: 2.000+ situs lainnya
+    headline: '%{name} · unduhan video dari %{count} situs'
+    steps_title: Belum ada unduhan?
+    step_open: '1. Buka halaman video'
+    step_media: '2. Tekan Sumber media di bilah alat'
+    step_quality: '3. Pilih kualitas, lalu unduh'
+  tab:
+    new: Tab baru
+    close: Tutup tab
+  nav:
+    back: Kembali
+    forward: Maju
+    reload: Muat ulang
+  address:
+    placeholder: Cari atau masukkan alamat
+  downloads:
+    count: 'Unduhan: %{count}'
+  theme:
+    to_dark: Beralih ke mode gelap
+    to_light: Beralih ke mode terang
+  menu:
+    file: File
+    new_tab: Tab Baru
+    close_tab: Tutup Tab
+    view: Tampilan
+    focus_address: Fokus ke Bilah Alamat
+  media:
+    idle: Media
+    hub: Sumber media
+    download: Unduh
+    pro: Pro
+    disabled: Tidak ada media
+
+player:
+  unsupported:
+    mac: QuickTime tidak bisa memutar %{format}. Putar dari Finder memakai pemutar lain (misalnya VLC), atau dapatkan versi Pro untuk mengonversinya.
+    win: Pemutar bawaan Windows mungkin tidak mendukung %{format}. Putar dari File Explorer memakai pemutar lain (misalnya VLC), atau dapatkan versi Pro untuk mengonversinya.
+    linux: Anda butuh pemutar yang mendukung %{format} (misalnya VLC).
+
+update:
+  available: Versi %{version} tersedia. Anda bisa memperbaruinya di Pengaturan.
+  dismiss: Mengerti
+
+notice:
+  title: Sebelum Anda mulai
+  rights: Unduh hanya konten yang Anda berhak menyimpannya, dan patuhi ketentuan setiap situs serta hukum yang berlaku di wilayah Anda.
+  transcode: Aplikasi ini tidak mengonversi video; file disimpan dalam format aslinya.
+  privacy: Tidak ada server di balik aplikasi ini, dan aplikasi ini tidak pernah mengunggah data Anda.
+  sites: Unduhan gratis mencakup YouTube, TikTok, dan X (Twitter) hingga 720p; versi Pro menambah lebih banyak situs dan resolusi yang lebih tinggi.
+  agree: Saya setuju

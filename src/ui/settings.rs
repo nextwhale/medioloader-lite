@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The settings page (spec §5, §6.2, §10, §11, §12.3; plan Task 17).
 //!
 //! # Six sections, plain words
@@ -112,13 +112,31 @@ pub enum LocaleChoice {
     System,
     English,
     ChineseSimplified,
+    French,
+    Portuguese,
+    Spanish,
+    Japanese,
+    Korean,
+    Arabic,
+    Hindi,
+    Vietnamese,
+    Indonesian,
 }
 
 impl LocaleChoice {
-    pub const ALL: [LocaleChoice; 3] = [
+    pub const ALL: [LocaleChoice; 12] = [
         LocaleChoice::System,
         LocaleChoice::English,
         LocaleChoice::ChineseSimplified,
+        LocaleChoice::French,
+        LocaleChoice::Portuguese,
+        LocaleChoice::Spanish,
+        LocaleChoice::Japanese,
+        LocaleChoice::Korean,
+        LocaleChoice::Arabic,
+        LocaleChoice::Hindi,
+        LocaleChoice::Vietnamese,
+        LocaleChoice::Indonesian,
     ];
 
     /// What `settings.locale` means. `None` and anything this page did not
@@ -128,6 +146,15 @@ impl LocaleChoice {
         match locale {
             Some("en") => LocaleChoice::English,
             Some("zh-CN") => LocaleChoice::ChineseSimplified,
+            Some("fr") => LocaleChoice::French,
+            Some("pt") => LocaleChoice::Portuguese,
+            Some("es") => LocaleChoice::Spanish,
+            Some("ja") => LocaleChoice::Japanese,
+            Some("ko") => LocaleChoice::Korean,
+            Some("ar") => LocaleChoice::Arabic,
+            Some("hi") => LocaleChoice::Hindi,
+            Some("vi") => LocaleChoice::Vietnamese,
+            Some("id") => LocaleChoice::Indonesian,
             _ => LocaleChoice::System,
         }
     }
@@ -138,6 +165,15 @@ impl LocaleChoice {
             LocaleChoice::System => None,
             LocaleChoice::English => Some("en"),
             LocaleChoice::ChineseSimplified => Some("zh-CN"),
+            LocaleChoice::French => Some("fr"),
+            LocaleChoice::Portuguese => Some("pt"),
+            LocaleChoice::Spanish => Some("es"),
+            LocaleChoice::Japanese => Some("ja"),
+            LocaleChoice::Korean => Some("ko"),
+            LocaleChoice::Arabic => Some("ar"),
+            LocaleChoice::Hindi => Some("hi"),
+            LocaleChoice::Vietnamese => Some("vi"),
+            LocaleChoice::Indonesian => Some("id"),
         }
     }
 
@@ -146,6 +182,15 @@ impl LocaleChoice {
             LocaleChoice::System => "settings.appearance.language_system",
             LocaleChoice::English => "settings.appearance.language_en",
             LocaleChoice::ChineseSimplified => "settings.appearance.language_zh",
+            LocaleChoice::French => "settings.appearance.language_fr",
+            LocaleChoice::Portuguese => "settings.appearance.language_pt",
+            LocaleChoice::Spanish => "settings.appearance.language_es",
+            LocaleChoice::Japanese => "settings.appearance.language_ja",
+            LocaleChoice::Korean => "settings.appearance.language_ko",
+            LocaleChoice::Arabic => "settings.appearance.language_ar",
+            LocaleChoice::Hindi => "settings.appearance.language_hi",
+            LocaleChoice::Vietnamese => "settings.appearance.language_vi",
+            LocaleChoice::Indonesian => "settings.appearance.language_id",
         }
     }
 
@@ -155,6 +200,15 @@ impl LocaleChoice {
             LocaleChoice::System => "language-system",
             LocaleChoice::English => "language-en",
             LocaleChoice::ChineseSimplified => "language-zh",
+            LocaleChoice::French => "language-fr",
+            LocaleChoice::Portuguese => "language-pt",
+            LocaleChoice::Spanish => "language-es",
+            LocaleChoice::Japanese => "language-ja",
+            LocaleChoice::Korean => "language-ko",
+            LocaleChoice::Arabic => "language-ar",
+            LocaleChoice::Hindi => "language-hi",
+            LocaleChoice::Vietnamese => "language-vi",
+            LocaleChoice::Indonesian => "language-id",
         }
     }
 }
@@ -392,19 +446,20 @@ pub fn format_optional_bytes(bytes: Option<u64>) -> String {
 
 // --- The download directory -------------------------------------------------
 
-/// The system's Downloads folder under our own name, from the two places a
-/// desktop platform puts it. Parameters instead of the environment so the
-/// rule is testable.
+/// The system's Downloads folder under the app's own name — the rule
+/// `~/Downloads/{AppName}/`, and `%USERPROFILE%\Downloads\{AppName}\` on
+/// Windows. Parameters instead of the environment so the rule is testable.
 pub fn download_dir_with(xdg: Option<PathBuf>, home: Option<PathBuf>) -> Option<PathBuf> {
     let base = match xdg.filter(|path| path.is_absolute()) {
         Some(path) => path,
         None => home.filter(|path| path.is_absolute())?.join("Downloads"),
     };
-    Some(base.join("MedioLoader Lite"))
+    Some(base.join(crate::cfg::APP_NAME))
 }
 
 /// The default download directory: `$XDG_DOWNLOAD_DIR` when it is an absolute
-/// path, else `$HOME/Downloads` (spec §6.2).
+/// path, else the home directory's `Downloads` — `$HOME/Downloads` on macOS
+/// and Linux, `%USERPROFILE%\Downloads` on Windows (spec §6.2).
 pub fn default_download_dir() -> Option<PathBuf> {
     let home = if cfg!(windows) { "USERPROFILE" } else { "HOME" };
     download_dir_with(
@@ -414,9 +469,10 @@ pub fn default_download_dir() -> Option<PathBuf> {
 }
 
 /// Where downloads go, always: the app's own folder under the system's
-/// Downloads (spec §6.2). The free edition fixes the folder there — the user
-/// chooses what to download, never where it lands — so nothing is read from
-/// `settings.json` and there is nothing to validate.
+/// Downloads — `~/Downloads/{AppName}/` (spec §6.2). The free edition fixes
+/// the folder there — the user chooses what to download, never where it
+/// lands — so nothing is read from `settings.json` and there is nothing to
+/// validate.
 pub fn download_dir() -> Option<PathBuf> {
     default_download_dir()
 }
@@ -638,7 +694,7 @@ pub fn free_space(
 // --- About: version and licenses --------------------------------------------
 
 /// The package files the "licenses" action shows, in order.
-pub const LICENSE_FILES: [&str; 2] = ["THIRD_PARTY_LICENSES.md", "NOTICE"];
+pub const LICENSE_FILES: [&str; 3] = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"];
 
 /// Where a packaged copy of `LICENSE_FILES` may sit: beside the executable,
 /// the macOS bundle's `Resources`, and the working directory a development run
@@ -1384,7 +1440,7 @@ fn appearance_section(state: &SettingsState) -> AnyElement {
         ));
     }
 
-    let mut language_row = view().flex_row().gap(px(8.0));
+    let mut language_row = view().flex_row().gap(px(8.0)).flex_wrap();
     for choice in LocaleChoice::ALL {
         let state = state.clone();
         let settings = state.settings;
@@ -1859,7 +1915,7 @@ fn about_home(state: &SettingsState, events: &SettingsEvents) -> AnyElement {
         .flex_col()
         .gap(px(8.0))
         .child(
-            text("MedioLoader Lite")
+            text(crate::cfg::APP_NAME)
                 .text_size(px(16.0))
                 .text_color(move || theme().foreground),
         )
@@ -2205,11 +2261,11 @@ mod tests {
         let xdg = PathBuf::from("/mnt/big/downloads");
         assert_eq!(
             download_dir_with(Some(xdg.clone()), Some(home.clone())),
-            Some(xdg.join("MedioLoader Lite"))
+            Some(xdg.join(crate::cfg::APP_NAME))
         );
         assert_eq!(
             download_dir_with(Some(PathBuf::from("relative")), Some(home.clone())),
-            Some(home.join("Downloads").join("MedioLoader Lite"))
+            Some(home.join("Downloads").join(crate::cfg::APP_NAME))
         );
         assert_eq!(download_dir_with(None, None), None);
     }
@@ -2238,11 +2294,11 @@ mod tests {
         let xdg = PathBuf::from("/mnt/big/downloads");
         assert_eq!(
             download_dir_with(Some(xdg.clone()), Some(home.clone())),
-            Some(xdg.join("MedioLoader Lite"))
+            Some(xdg.join(crate::cfg::APP_NAME))
         );
         assert_eq!(
             download_dir_with(None, Some(home.clone())),
-            Some(home.join("Downloads").join("MedioLoader Lite"))
+            Some(home.join("Downloads").join(crate::cfg::APP_NAME))
         );
         fs::remove_dir_all(&dir).unwrap();
     }
@@ -2446,7 +2502,12 @@ mod tests {
         for choice in LocaleChoice::ALL {
             assert_eq!(LocaleChoice::from_setting(choice.tag()), choice);
         }
-        assert_eq!(LocaleChoice::from_setting(Some("fr")), LocaleChoice::System);
+        assert_eq!(LocaleChoice::from_setting(Some("fr")), LocaleChoice::French);
+        assert_eq!(
+            LocaleChoice::from_setting(Some("vi")),
+            LocaleChoice::Vietnamese
+        );
+        assert_eq!(LocaleChoice::from_setting(Some("xx")), LocaleChoice::System);
         assert_eq!(LocaleChoice::from_setting(None), LocaleChoice::System);
     }
 
@@ -2483,14 +2544,20 @@ mod tests {
         let root = temp_dir("licenses");
         fs::write(root.join("THIRD_PARTY_LICENSES.md"), "third party").unwrap();
         fs::write(root.join("NOTICE"), "notice").unwrap();
+        fs::write(root.join("LICENSE"), "gpl").unwrap();
         let roots = vec![root.clone()];
         assert_eq!(
             find_license_files(&roots),
-            vec![root.join("THIRD_PARTY_LICENSES.md"), root.join("NOTICE")]
+            vec![
+                root.join("LICENSE"),
+                root.join("NOTICE"),
+                root.join("THIRD_PARTY_LICENSES.md")
+            ]
         );
         let text = read_licenses(&roots).unwrap();
         assert!(text.contains("third party"));
         assert!(text.contains("notice"));
+        assert!(text.contains("gpl"));
 
         let empty = temp_dir("licenses-empty");
         assert!(read_licenses(std::slice::from_ref(&empty)).is_none());

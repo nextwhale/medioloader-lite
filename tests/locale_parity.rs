@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The two catalogues, and the keys the source really asks for (plan Task 19).
 //!
 //! Three separate questions, because answering only the first hides bugs:
@@ -23,7 +23,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// The languages the app ships (spec §11).
-const LANGUAGES: [&str; 3] = ["en", "zh-CN", "zh-Hans"];
+const LANGUAGES: [&str; 12] = [
+    "en", "zh-CN", "zh-Hans", "fr", "pt", "es", "ja", "ko", "ar", "hi", "vi", "id",
+];
 
 /// The first path segment of every top-level section the catalogues have.
 /// A string literal that starts with one of these and has the key shape is a

@@ -13,7 +13,7 @@ components:
   muxer: 合并工具
 
 panel:
-  title: 媒体
+  title: 媒体嗅探
   auto: 自动
   detecting: 解析中…
   rescan: 重新扫描
@@ -68,6 +68,15 @@ settings:
     language_system: 跟随系统
     language_en: English
     language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
   downloads:
     folder: 下载目录
     fixed_note: 下载的文件会保存到这里。

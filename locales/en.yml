@@ -13,7 +13,7 @@ components:
   muxer: Muxing tool
 
 panel:
-  title: Media
+  title: Media sniffing
   auto: Auto
   detecting: Detecting…
   rescan: Scan again
@@ -67,7 +67,16 @@ settings:
     language: Language
     language_system: Follow system
     language_en: English
-    language_zh: Chinese (Simplified)
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
   downloads:
     folder: Download folder
     fixed_note: Downloaded files are saved here.

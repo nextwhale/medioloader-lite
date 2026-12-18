@@ -1,0 +1,264 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: OK
+  cancel: Annuler
+
+components:
+  resolver: Résolveur de médias
+  engine: Moteur de scripts
+  muxer: Outil de fusion
+
+panel:
+  title: Détection des médias
+  auto: Auto
+  detecting: Détection…
+  rescan: Rescanner
+  download: Télécharger
+  audio: Audio seul
+  merge: La piste audio est fusionnée
+  empty: Aucun média téléchargeable sur cette page
+  update_library: Mettre à jour la médiathèque
+  import_account: Importer la session
+  get_pro: Obtenir MedioLoader Pro
+
+promo:
+  cta: Télécharger MedioLoader Pro gratuitement
+  title: Ce site propose des vidéos
+  detected: '%{count} adresses de médias trouvées sur cette page'
+  detected_many: Plusieurs adresses de médias trouvées sur cette page
+  line: Les vidéos de ce site se téléchargent gratuitement avec %{pro} Pro.
+  sub: Pro détecte et télécharge par lots les m3u8 / mp4 sur %{sites}+ sites.
+  batch:
+    line: Vous voulez toute une chaîne ou une collection d'un coup ?
+    sub: '%{pro} Pro télécharge par lots les chaînes, playlists et collections.'
+
+pro:
+  prompt:
+    title: Seule la version Pro prend en charge cela
+    resolution: Les téléchargements dans cette résolution nécessitent MedioLoader Pro. Le télécharger maintenant ?
+    site: Les téléchargements depuis ce site nécessitent MedioLoader Pro. Le télécharger maintenant ?
+
+error:
+  network: Problème réseau, vérifiez votre connexion et réessayez.
+  needs_login: Cette vidéo nécessite une connexion à votre compte.
+  site_login_required: Ce site ou cette page nécessite une connexion à votre compte.
+  lib_outdated: La médiathèque n'est pas à jour, mettez-la à jour puis réessayez.
+  unknown: Une erreur s'est produite, réessayez.
+
+settings:
+  title: Paramètres
+  close: Fermer
+  nav:
+    appearance: Apparence
+    downloads: Téléchargements
+    detection: Détection
+    components: Composants
+    storage: Stockage
+    about: À propos
+  appearance:
+    theme: Thème
+    theme_system: Suivre le système
+    theme_light: Clair
+    theme_dark: Sombre
+    language: Langue
+    language_system: Suivre le système
+    language_en: English
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
+  downloads:
+    folder: Dossier de téléchargement
+    fixed_note: Les fichiers téléchargés sont enregistrés ici.
+    open: Ouvrir le dossier
+    open_failed: Impossible d'ouvrir ce dossier. Veuillez réessayer.
+    engine: Moteur de recherche de la barre d'adresse
+  detection:
+    auto: Détecter les médias automatiquement
+    auto_note: Quand cette option est activée, les pages sont analysées dès leur ouverture et le panneau peut apparaître tout seul. Quand elle est désactivée, rien n'est détecté tant que vous n'appuyez pas sur Ressources multimédias ; le panneau détecte alors à la demande.
+  components:
+    channel: Canal de mise à jour
+    channel_nightly: Nightly
+    channel_stable: Stable
+    check: Rechercher des mises à jour
+    download: Télécharger la mise à jour
+    versions: 'Installé %{local} → dernière %{latest}'
+    never_checked: Pas encore vérifié
+    update_available: Une version plus récente est disponible.
+    up_to_date: Cette version est à jour.
+    no_asset: Aucune publication pour cette plateforme pour le moment.
+    check_failed: Impossible d'atteindre la page des publications. Affichage du dernier résultat.
+    hash_missing: Cette publication n'a pas d'empreinte pour le fichier, il ne peut donc pas être vérifié et ne sera pas installé.
+    last_checked: 'Dernière vérification : %{time}'
+    downloading: Téléchargement…
+    installed: Mise à jour effectuée.
+    note: Un composant n'est téléchargé que lorsque vous appuyez sur Télécharger la mise à jour ; rien n'est récupéré en arrière-plan.
+    stopped:
+      no_update: Il n'y a pas de mise à jour à télécharger.
+      unverifiable: Cette publication n'a pas d'empreinte pour le fichier, il n'a donc pas été installé.
+      download: Le téléchargement n'est pas allé à son terme. Veuillez réessayer.
+      bad_sha: Le fichier téléchargé ne correspondait pas à son empreinte. Il a été supprimé et votre version actuelle a été conservée.
+      smoke: La nouvelle version ne s'est pas exécutée, elle n'a donc pas été installée. Votre version actuelle a été conservée.
+      write: La mise à jour n'a pas pu être installée. Vérifiez l'espace disque disponible et réessayez.
+      restart: La mise à jour est prête et sera utilisée après le redémarrage de l'application.
+  storage:
+    usage: 'Utilise actuellement %{size}'
+    clear: Libérer de l'espace
+    note: Cela libère uniquement de l'espace disque. Cela ne supprime ni vos sessions ni vos données web.
+    done: '%{size} libérés'
+    failed: Impossible de faire le ménage pour le moment. Veuillez réessayer.
+  about:
+    version: 'Version %{version}'
+    check: Rechercher des mises à jour
+    licenses: Voir les licences
+    licenses_back: Retour
+    licenses_missing: Impossible d'ouvrir les fichiers de licence. Ouverture du dossier de l'application à la place.
+    pro: Découvrir MedioLoader Pro
+    checking: Vérification…
+    available: 'Une version plus récente %{version} est disponible.'
+    update_not_published: Aucune mise à jour n'est publiée pour cette machine pour le moment.
+    up_to_date: Vous utilisez la dernière version.
+    download: Télécharger la mise à jour
+    downloading: 'Téléchargement de la mise à jour… %{percent} %'
+    ready: 'La version %{version} est téléchargée. Redémarrez pour l''installer.'
+    restart: Redémarrer pour installer
+    install_on_quit: Installer à la fermeture
+    open_release: Ouvrir la page des publications
+    download_failed: La mise à jour ne s'est pas téléchargée. Vérifiez votre connexion et réessayez.
+    blocked:
+      not_packaged: Cette copie est une version de développement, elle ne peut donc pas se mettre à jour elle-même.
+      downloads: Cette copie s'exécute depuis Téléchargements ou le Bureau. Déplacez-la dans Applications pour la mettre à jour sur place, ou ouvrez la page des publications.
+      disk_image: Cette copie s'exécute depuis une image disque montée. Copiez-la dans Applications pour la mettre à jour sur place, ou ouvrez la page des publications.
+      outside: Cette copie n'est pas dans un dossier Applications, elle ne peut donc pas se mettre à jour elle-même. Déplacez-la dans Applications, ou ouvrez la page des publications.
+      read_only: Le dossier de cette copie est en lecture seule, elle ne peut donc pas se mettre à jour elle-même. Ouvrez plutôt la page des publications.
+      no_installation: Cette copie ne peut pas se mettre à jour elle-même. Ouvrez plutôt la page des publications.
+
+account:
+  title: Session
+  browser: Navigateur
+  import: Importer la session
+  importing: Importation en cours…
+  imported: '%{count} cookies importés à %{time}'
+  manual: Importer un fichier cookies.txt…
+  manual_hint: Si l'importation depuis le navigateur échoue, exportez un cookies.txt depuis celui-ci et choisissez ce fichier ici.
+  quit_hint: Le navigateur doit être complètement fermé avant que sa session puisse être lue.
+  clear: Effacer la session
+  cleared: Session effacée
+  clear_failed: Impossible de supprimer la session. Vérifiez que l'application peut écrire dans son dossier de données, puis réessayez.
+  empty: Il n'y a pas de session YouTube ou Google dans ce fichier.
+  bad_row: 'Ce fichier n''est pas un export de cookies de navigateur : la ligne %{row} est mal formée.'
+  too_large: Ce fichier est beaucoup trop volumineux pour être un export de cookies. Importez plutôt la session depuis le navigateur.
+  write_failed: Impossible d'enregistrer la session. Vérifiez l'espace disque disponible et réessayez.
+  file_unreadable: Ce fichier n'a pas pu être ouvert ou lu. Vérifiez qu'il existe et qu'il est accessible, puis réessayez.
+  sign_in_hint: Cette version ne peut pas se connecter à Google dans l'application. Pour télécharger des vidéos qui exigent une connexion, importez votre session depuis votre navigateur ; pour naviguer connecté dans l'application, utilisez la version Pro.
+  open_login: Ouvrir la connexion YouTube dans votre navigateur
+  failed:
+    not_installed: Aucune session trouvée pour ce navigateur. Vérifiez qu'il est installé et connecté à YouTube.
+    browser_running: Ce navigateur est encore ouvert. Fermez-le complètement, puis relancez l'importation.
+    refused: Le système a refusé la lecture de la session. Autorisez-la dans Réglages système, sous Confidentialité et sécurité (Safari a aussi besoin d'un accès complet au disque), puis réessayez.
+    unknown: L'importation ne s'est pas terminée. Réessayez dans un instant.
+
+sidebar:
+  title: Téléchargements
+  collapse: Masquer
+  filter:
+    all: Tous
+    active: En cours
+    done: Terminés
+    failed: Échoués
+  clear_done: Effacer les terminés
+  open_folder: Ouvrir le dossier
+  empty:
+    all: Aucun téléchargement pour le moment
+    active: Aucun téléchargement en cours
+    done: Rien n'est encore terminé
+    failed: Aucun échec
+  row:
+    start: Démarrer
+    pause: Suspendre
+    resume: Reprendre
+    retry: Réessayer
+    play: Lire
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / environ %{total}'
+    downloaded: '%{done} téléchargés'
+    speed: '%{size}/s'
+    fragments: 'partie %{index}/%{count}'
+    details: Détails
+    details_note: 'Les %{count} dernières lignes de sortie. L''ordre n''est pas une chronologie.'
+  menu:
+    open: Actions
+    close: Fermer
+    play: Lire
+    open_folder: Ouvrir le dossier
+    copy_name: Copier le nom du fichier
+    delete: Supprimer
+  delete:
+    question: 'Supprimer ce téléchargement ? %{name}'
+    file: Supprimer aussi le fichier
+    confirm: Supprimer
+
+shell:
+  new_tab: Nouvel onglet
+  newtab:
+    recent: Visites récentes
+    more: Plus de 2 000 autres sites
+    headline: '%{name} · téléchargement de vidéos depuis %{count} sites'
+    steps_title: Pas encore de téléchargements ?
+    step_open: '1. Ouvrez une page vidéo'
+    step_media: '2. Appuyez sur Ressources multimédias dans la barre d''outils'
+    step_quality: '3. Choisissez une qualité et téléchargez'
+  tab:
+    new: Nouvel onglet
+    close: Fermer l'onglet
+  nav:
+    back: Page précédente
+    forward: Page suivante
+    reload: Recharger
+  address:
+    placeholder: Rechercher ou entrer une adresse
+  downloads:
+    count: 'Téléchargements : %{count}'
+  theme:
+    to_dark: Passer au mode sombre
+    to_light: Passer au mode clair
+  menu:
+    file: Fichier
+    new_tab: Nouvel onglet
+    close_tab: Fermer l'onglet
+    view: Affichage
+    focus_address: Cibler la barre d'adresse
+  media:
+    idle: Médias
+    hub: Ressources multimédias
+    download: Télécharger
+    pro: Pro
+    disabled: Aucun média
+
+player:
+  unsupported:
+    mac: QuickTime ne peut pas lire %{format}. Lisez-le depuis le Finder avec un autre lecteur (VLC, par exemple), ou procurez-vous la version Pro pour le convertir.
+    win: Le lecteur Windows ne prend peut-être pas en charge %{format}. Lisez-le depuis l'Explorateur de fichiers avec un autre lecteur (VLC, par exemple), ou procurez-vous la version Pro pour le convertir.
+    linux: Il vous faut un lecteur prenant en charge %{format} (VLC, par exemple).
+
+update:
+  available: La version %{version} est disponible. Vous pouvez la mettre à jour dans les Paramètres.
+  dismiss: Compris
+
+notice:
+  title: Avant de commencer
+  rights: Ne téléchargez que ce que vous avez le droit d'enregistrer, et respectez les conditions de chaque site ainsi que la loi locale.
+  transcode: Cette application ne convertit pas les vidéos ; les fichiers sont enregistrés dans leur format d'origine.
+  privacy: Il n'y a aucun serveur derrière cette application, et elle ne téléverse jamais vos données.
+  sites: Les téléchargements gratuits couvrent YouTube, TikTok et X (Twitter) jusqu'à la 720p ; la version Pro ajoute d'autres sites et des résolutions plus élevées.
+  agree: J'accepte

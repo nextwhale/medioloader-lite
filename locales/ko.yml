@@ -1,0 +1,264 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: 확인
+  cancel: 취소
+
+components:
+  resolver: 미디어 리졸버
+  engine: 스크립트 엔진
+  muxer: 미디어 병합기
+
+panel:
+  title: 미디어 탐지
+  auto: 자동
+  detecting: 탐지 중…
+  rescan: 다시 스캔
+  download: 다운로드
+  audio: 오디오만
+  merge: 오디오 트랙이 함께 합쳐집니다
+  empty: 이 페이지에는 내려받을 수 있는 미디어가 없습니다
+  update_library: 미디어 라이브러리 업데이트
+  import_account: 로그인 가져오기
+  get_pro: MedioLoader Pro 받기
+
+promo:
+  cta: MedioLoader Pro 무료로 다운로드
+  title: 이 사이트에서 동영상을 제공합니다
+  detected: 이 페이지에서 미디어 주소 %{count}개를 찾았습니다
+  detected_many: 이 페이지에서 미디어 주소를 여러 개 찾았습니다
+  line: 이 사이트의 동영상은 %{pro} Pro로 무료로 다운로드할 수 있습니다.
+  sub: Pro는 %{sites}+개 사이트에서 m3u8 / mp4를 탐지하고 일괄 다운로드합니다.
+  batch:
+    line: 채널이나 컬렉션 전체를 한 번에 받고 싶으신가요?
+    sub: '%{pro} Pro는 채널, 재생목록, 컬렉션을 일괄 다운로드합니다.'
+
+pro:
+  prompt:
+    title: Pro 버전에서만 지원합니다
+    resolution: 이 해상도로 다운로드하려면 MedioLoader Pro가 필요합니다. 지금 다운로드할까요?
+    site: 이 사이트에서 다운로드하려면 MedioLoader Pro가 필요합니다. 지금 다운로드할까요?
+
+error:
+  network: 네트워크에 문제가 있습니다. 연결을 확인한 후 다시 시도해 주세요.
+  needs_login: 이 동영상은 로그인이 필요합니다.
+  site_login_required: 이 사이트 또는 이 페이지는 로그인이 필요합니다.
+  lib_outdated: 미디어 라이브러리가 오래되었습니다. 업데이트한 후 다시 시도해 주세요.
+  unknown: 문제가 발생했습니다. 다시 시도해 주세요.
+
+settings:
+  title: 설정
+  close: 닫기
+  nav:
+    appearance: 모양
+    downloads: 다운로드
+    detection: 탐지
+    components: 구성 요소
+    storage: 저장 공간
+    about: 정보
+  appearance:
+    theme: 테마
+    theme_system: 시스템 설정 따르기
+    theme_light: 밝게
+    theme_dark: 어둡게
+    language: 언어
+    language_system: 시스템 설정 따르기
+    language_en: English
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
+  downloads:
+    folder: 다운로드 폴더
+    fixed_note: 다운로드한 파일이 여기에 저장됩니다.
+    open: 폴더 열기
+    open_failed: 해당 폴더를 열지 못했습니다. 다시 시도해 주세요.
+    engine: 주소 표시줄 검색 엔진
+  detection:
+    auto: 미디어 자동 탐지
+    auto_note: 이 기능을 켜면 페이지가 열릴 때 자동으로 탐지되며 패널이 저절로 나타날 수 있습니다. 끄면 '미디어 리소스'를 누를 때까지 아무것도 탐지하지 않고, 그때 패널에서 필요할 때 탐지합니다.
+  components:
+    channel: 업데이트 채널
+    channel_nightly: 나이틀리
+    channel_stable: 안정판
+    check: 업데이트 확인
+    download: 업데이트 다운로드
+    versions: '설치됨 %{local} → 최신 %{latest}'
+    never_checked: 아직 확인하지 않음
+    update_available: 새 버전이 있습니다.
+    up_to_date: 최신 버전입니다.
+    no_asset: 이 플랫폼용 배포본이 아직 없습니다.
+    check_failed: 배포 페이지에 연결하지 못했습니다. 마지막 결과를 계속 표시합니다.
+    hash_missing: 이 릴리스에는 파일 체크섬이 없어 검증할 수 없으므로 설치되지 않습니다.
+    last_checked: '마지막 확인: %{time}'
+    downloading: 다운로드 중…
+    installed: 업데이트했습니다.
+    note: 구성 요소는 '업데이트 다운로드'를 눌렀을 때만 내려받으며, 백그라운드에서는 아무것도 가져오지 않습니다.
+    stopped:
+      no_update: 다운로드할 업데이트가 없습니다.
+      unverifiable: 이 릴리스에는 파일 체크섬이 없어 설치되지 않았습니다.
+      download: 다운로드가 끝나지 않았습니다. 다시 시도해 주세요.
+      bad_sha: 내려받은 파일이 체크섬과 일치하지 않습니다. 파일을 삭제하고 현재 버전을 유지했습니다.
+      smoke: 새 빌드가 실행되지 않아 설치되지 않았습니다. 현재 버전을 유지했습니다.
+      write: 업데이트를 설치하지 못했습니다. 여유 디스크 공간을 확인한 후 다시 시도해 주세요.
+      restart: 업데이트가 준비되었으며 앱을 다시 시작하면 적용됩니다.
+  storage:
+    usage: '현재 %{size} 사용 중'
+    clear: 공간 확보
+    note: 디스크 공간만 확보합니다. 로그인 정보나 웹 데이터는 지우지 않습니다.
+    done: '%{size} 정리 완료'
+    failed: 지금은 정리할 수 없습니다. 다시 시도해 주세요.
+  about:
+    version: '버전 %{version}'
+    check: 업데이트 확인
+    licenses: 라이선스 보기
+    licenses_back: 뒤로
+    licenses_missing: 라이선스 파일을 열지 못했습니다. 대신 앱 폴더를 엽니다.
+    pro: MedioLoader Pro 알아보기
+    checking: 확인 중…
+    available: '새 버전 %{version}이(가) 있습니다.'
+    update_not_published: 이 컴퓨터용 업데이트는 아직 게시되지 않았습니다.
+    up_to_date: 최신 버전을 사용 중입니다.
+    download: 업데이트 다운로드
+    downloading: '업데이트 다운로드 중… %{percent}%'
+    ready: '버전 %{version}을(를) 다운로드했습니다. 다시 시작하여 설치하세요.'
+    restart: 다시 시작하여 설치
+    install_on_quit: 종료할 때 설치
+    open_release: 배포 페이지 열기
+    download_failed: 업데이트를 다운로드하지 못했습니다. 연결을 확인한 후 다시 시도해 주세요.
+    blocked:
+      not_packaged: 이 복사본은 개발 빌드라 스스로 업데이트할 수 없습니다.
+      downloads: 이 복사본은 다운로드 또는 데스크톱에서 실행 중입니다. 응용 프로그램 폴더로 옮기면 제자리에서 업데이트할 수 있고, 아니면 배포 페이지를 여세요.
+      disk_image: 이 복사본은 마운트된 디스크 이미지에서 실행 중입니다. 응용 프로그램 폴더로 복사하면 제자리에서 업데이트할 수 있고, 아니면 배포 페이지를 여세요.
+      outside: 이 복사본은 응용 프로그램 폴더에 없어 스스로 업데이트할 수 없습니다. 응용 프로그램 폴더로 옮기거나 배포 페이지를 여세요.
+      read_only: 이 복사본이 있는 폴더가 읽기 전용이라 스스로 업데이트할 수 없습니다. 대신 배포 페이지를 여세요.
+      no_installation: 이 복사본은 스스로 업데이트할 수 없습니다. 대신 배포 페이지를 여세요.
+
+account:
+  title: 로그인
+  browser: 브라우저
+  import: 로그인 가져오기
+  importing: 가져오는 중…
+  imported: '%{time}에 cookies %{count}개를 가져왔습니다'
+  manual: cookies.txt 파일 가져오기…
+  manual_hint: 브라우저에서 가져오기에 실패하면 브라우저에서 cookies.txt를 내보낸 뒤 여기서 그 파일을 선택하세요.
+  quit_hint: 브라우저의 로그인 정보를 읽으려면 브라우저를 완전히 종료해야 합니다.
+  clear: 로그인 지우기
+  cleared: 로그인을 지웠습니다
+  clear_failed: 로그인을 제거하지 못했습니다. 앱이 데이터 폴더에 쓸 수 있는지 확인한 후 다시 시도해 주세요.
+  empty: 그 파일에는 YouTube 또는 Google 로그인이 없습니다.
+  bad_row: '그 파일은 브라우저 cookies 내보내기 파일이 아닙니다: %{row}번 줄 형식이 잘못되었습니다.'
+  too_large: 그 파일은 cookies 내보내기 파일로 보기엔 너무 큽니다. 대신 브라우저에서 가져오세요.
+  write_failed: 로그인을 저장하지 못했습니다. 여유 디스크 공간을 확인한 후 다시 시도해 주세요.
+  file_unreadable: 그 파일을 열거나 읽지 못했습니다. 파일이 존재하고 열 수 있는지 확인한 후 다시 시도해 주세요.
+  sign_in_hint: 이 버전은 앱 안에서 Google에 로그인할 수 없습니다. 로그인이 필요한 동영상을 다운로드하려면 브라우저에서 가져오세요. 앱 안에서 로그인 상태로 둘러보려면 Pro 버전을 사용하세요.
+  open_login: 브라우저에서 YouTube 로그인 열기
+  failed:
+    not_installed: 이 브라우저의 로그인 정보를 찾지 못했습니다. 브라우저가 설치되어 있고 YouTube에 로그인되어 있는지 확인하세요.
+    browser_running: 이 브라우저가 아직 실행 중입니다. 완전히 종료한 후 다시 가져오세요.
+    refused: 시스템이 로그인 정보 읽기를 거부했습니다. 시스템 설정의 개인 정보 보호 및 보안에서 허용한 후 다시 시도하세요(Safari는 전체 디스크 접근 권한도 필요합니다).
+    unknown: 가져오기가 완료되지 않았습니다. 잠시 후 다시 시도해 주세요.
+
+sidebar:
+  title: 다운로드
+  collapse: 숨기기
+  filter:
+    all: 전체
+    active: 진행 중
+    done: 완료
+    failed: 실패
+  clear_done: 완료된 항목 지우기
+  open_folder: 폴더 열기
+  empty:
+    all: 아직 다운로드한 항목이 없습니다
+    active: 다운로드 중인 항목이 없습니다
+    done: 아직 완료된 항목이 없습니다
+    failed: 실패한 항목이 없습니다
+  row:
+    start: 시작
+    pause: 일시정지
+    resume: 계속
+    retry: 다시 시도
+    play: 재생
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / 약 %{total}'
+    downloaded: '%{done} 다운로드됨'
+    speed: '%{size}/s'
+    fragments: '%{index}/%{count} 조각'
+    details: 세부 정보
+    details_note: '마지막 %{count}줄의 출력입니다. 순서는 시간 순이 아닙니다.'
+  menu:
+    open: 작업
+    close: 닫기
+    play: 재생
+    open_folder: 폴더 열기
+    copy_name: 파일 이름 복사
+    delete: 삭제
+  delete:
+    question: '이 다운로드를 삭제할까요? %{name}'
+    file: 파일도 함께 삭제
+    confirm: 삭제
+
+shell:
+  new_tab: 새 탭
+  newtab:
+    recent: 최근 방문
+    more: 2,000개 이상의 사이트 더 보기
+    headline: '%{name} · %{count}개 사이트에서 동영상 다운로드'
+    steps_title: 아직 다운로드한 적이 없나요?
+    step_open: '1. 동영상 페이지 열기'
+    step_media: '2. 도구 모음에서 미디어 리소스 누르기'
+    step_quality: '3. 화질을 선택하고 다운로드하기'
+  tab:
+    new: 새 탭
+    close: 탭 닫기
+  nav:
+    back: 뒤로
+    forward: 앞으로
+    reload: 새로고침
+  address:
+    placeholder: 검색하거나 주소 입력
+  downloads:
+    count: '다운로드: %{count}'
+  theme:
+    to_dark: 다크 모드로 전환
+    to_light: 라이트 모드로 전환
+  menu:
+    file: 파일
+    new_tab: 새 탭
+    close_tab: 탭 닫기
+    view: 보기
+    focus_address: 주소 표시줄로 이동
+  media:
+    idle: 미디어
+    hub: 미디어 리소스
+    download: 다운로드
+    pro: Pro
+    disabled: 미디어 없음
+
+player:
+  unsupported:
+    mac: 'QuickTime은 %{format}을(를) 재생할 수 없습니다. Finder에서 다른 플레이어(예: VLC)로 재생하거나, Pro 버전으로 변환하세요.'
+    win: 'Windows 플레이어가 %{format}을(를) 지원하지 않을 수 있습니다. 파일 탐색기에서 다른 플레이어(예: VLC)로 재생하거나, Pro 버전으로 변환하세요.'
+    linux: '%{format}을(를) 지원하는 플레이어가 필요합니다(예: VLC).'
+
+update:
+  available: '버전 %{version}이(가) 있습니다. 설정에서 업데이트할 수 있습니다.'
+  dismiss: 확인
+
+notice:
+  title: 시작하기 전에
+  rights: 저장할 권리가 있는 콘텐츠만 다운로드하고 각 사이트의 약관과 현지 법률을 따르세요.
+  transcode: 이 앱은 동영상을 변환하지 않으며, 파일은 원본 형식으로 저장됩니다.
+  privacy: 이 앱 뒤에는 서버가 없으며, 사용자 데이터를 절대 업로드하지 않습니다.
+  sites: 무료 다운로드는 YouTube, TikTok, X (Twitter)에서 최대 720p까지 지원합니다. Pro 버전은 더 많은 사이트와 더 높은 해상도를 제공합니다.
+  agree: 동의합니다

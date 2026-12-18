@@ -1,0 +1,264 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: OK
+  cancel: キャンセル
+
+components:
+  resolver: メディアリゾルバー
+  engine: スクリプトエンジン
+  muxer: マージツール
+
+panel:
+  title: メディア検出
+  auto: 自動
+  detecting: 検出中…
+  rescan: 再スキャン
+  download: ダウンロード
+  audio: 音声のみ
+  merge: 音声トラックを結合します
+  empty: このページにダウンロードできるメディアはありません
+  update_library: メディアライブラリを更新
+  import_account: ログインをインポート
+  get_pro: MedioLoader Pro を入手
+
+promo:
+  cta: MedioLoader Pro を無料でダウンロード
+  title: このサイトには動画があります
+  detected: このページで %{count} 件のメディアアドレスを検出しました
+  detected_many: このページで多数のメディアアドレスを検出しました
+  line: このサイトの動画は %{pro} Pro なら無料でダウンロードできます。
+  sub: Pro は %{sites}+ のサイトで m3u8 / mp4 を検出して一括ダウンロードします。
+  batch:
+    line: チャンネルやコレクションをまとめてダウンロードしたいですか？
+    sub: '%{pro} Pro はチャンネル、プレイリスト、コレクションを一括ダウンロードします。'
+
+pro:
+  prompt:
+    title: これは Pro 版でのみ利用できます
+    resolution: この解像度でのダウンロードには MedioLoader Pro が必要です。今すぐダウンロードしますか？
+    site: このサイトからのダウンロードには MedioLoader Pro が必要です。今すぐダウンロードしますか？
+
+error:
+  network: ネットワークの問題です。接続を確認してもう一度お試しください。
+  needs_login: この動画をダウンロードするにはログインが必要です。
+  site_login_required: このサイトまたはこのページにはログインが必要です。
+  lib_outdated: メディアライブラリが古くなっています。更新してもう一度お試しください。
+  unknown: 問題が発生しました。もう一度お試しください。
+
+settings:
+  title: 設定
+  close: 閉じる
+  nav:
+    appearance: 外観
+    downloads: ダウンロード
+    detection: 検出
+    components: コンポーネント
+    storage: ストレージ
+    about: このアプリについて
+  appearance:
+    theme: テーマ
+    theme_system: システムに従う
+    theme_light: ライト
+    theme_dark: ダーク
+    language: 言語
+    language_system: システムに従う
+    language_en: English
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
+  downloads:
+    folder: ダウンロード先フォルダー
+    fixed_note: ダウンロードしたファイルはここに保存されます。
+    open: フォルダーを開く
+    open_failed: そのフォルダーを開けませんでした。もう一度お試しください。
+    engine: アドレスバーの検索エンジン
+  detection:
+    auto: メディアを自動検出
+    auto_note: これをオンにすると、ページを開いたときに検出が行われ、パネルが自動的に表示されることがあります。オフの場合、「メディアリソース」を押すまで何も検出されず、押した時点で検出します。
+  components:
+    channel: 更新チャンネル
+    channel_nightly: ナイトリー
+    channel_stable: 安定版
+    check: 更新を確認
+    download: 更新をダウンロード
+    versions: 'インストール済み %{local} → 最新 %{latest}'
+    never_checked: まだ確認していません
+    update_available: 新しいバージョンがあります。
+    up_to_date: これは最新です。
+    no_asset: このプラットフォーム向けのリリースはまだありません。
+    check_failed: リリースページに接続できませんでした。前回の結果を表示しています。
+    hash_missing: このリリースにはファイルのチェックサムがないため、検証できずインストールされません。
+    last_checked: '最終確認: %{time}'
+    downloading: ダウンロード中…
+    installed: 更新しました。
+    note: コンポーネントは「更新をダウンロード」を押したときだけダウンロードされます。バックグラウンドでは何も取得しません。
+    stopped:
+      no_update: ダウンロードできる更新はありません。
+      unverifiable: このリリースにはファイルのチェックサムがないため、インストールされませんでした。
+      download: ダウンロードが完了しませんでした。もう一度お試しください。
+      bad_sha: ダウンロードしたファイルがチェックサムと一致しませんでした。ファイルは削除され、現在のバージョンが保持されました。
+      smoke: 新しいビルドが起動しなかったため、インストールされませんでした。現在のバージョンが保持されました。
+      write: 更新をインストールできませんでした。ディスクの空き容量を確認してもう一度お試しください。
+      restart: 更新の準備ができました。アプリを再起動すると適用されます。
+  storage:
+    usage: '現在 %{size} 使用中'
+    clear: 空き容量を増やす
+    note: これはディスクの空き容量を増やすだけです。ログイン情報や Web データは消去されません。
+    done: '%{size} をクリーンアップしました'
+    failed: 現在クリーンアップできませんでした。もう一度お試しください。
+  about:
+    version: 'バージョン %{version}'
+    check: 更新を確認
+    licenses: ライセンスを表示
+    licenses_back: 戻る
+    licenses_missing: ライセンスファイルを開けませんでした。代わりにアプリのフォルダーを開きます。
+    pro: MedioLoader Pro について
+    checking: 確認中…
+    available: '新しいバージョン %{version} があります。'
+    update_not_published: このマシン向けの更新はまだ公開されていません。
+    up_to_date: 最新バージョンです。
+    download: 更新をダウンロード
+    downloading: '更新をダウンロード中… %{percent}%'
+    ready: 'バージョン %{version} をダウンロードしました。再起動してインストールしてください。'
+    restart: 再起動してインストール
+    install_on_quit: 終了時にインストール
+    open_release: リリースページを開く
+    download_failed: 更新をダウンロードできませんでした。接続を確認してもう一度お試しください。
+    blocked:
+      not_packaged: このコピーは開発ビルドのため、自己更新できません。
+      downloads: このコピーはダウンロードフォルダーまたはデスクトップから実行されています。その場で更新するにはアプリケーションフォルダーに移動するか、リリースページを開いてください。
+      disk_image: このコピーはマウントされたディスクイメージから実行されています。その場で更新するにはアプリケーションフォルダーにコピーするか、リリースページを開いてください。
+      outside: このコピーはアプリケーションフォルダーにないため、自己更新できません。アプリケーションフォルダーに移動するか、リリースページを開いてください。
+      read_only: このコピーのフォルダーは読み取り専用のため、自己更新できません。代わりにリリースページを開いてください。
+      no_installation: このコピーは自己更新できません。代わりにリリースページを開いてください。
+
+account:
+  title: ログイン
+  browser: ブラウザー
+  import: ログインをインポート
+  importing: インポート中…
+  imported: '%{count} 件の Cookies を %{time} にインポートしました'
+  manual: cookies.txt ファイルをインポート…
+  manual_hint: ブラウザーからのインポートに失敗した場合は、そのブラウザーから cookies.txt をエクスポートし、ここでそのファイルを選択してください。
+  quit_hint: ブラウザーのログインを読み取る前に、ブラウザーを完全に終了しておく必要があります。
+  clear: ログインを消去
+  cleared: ログインを消去しました
+  clear_failed: ログインを削除できませんでした。アプリがデータフォルダーに書き込めることを確認してもう一度お試しください。
+  empty: そのファイルには YouTube または Google のログインがありません。
+  bad_row: 'そのファイルはブラウザーの Cookies エクスポートではありません: %{row} 行目が不正です。'
+  too_large: そのファイルは Cookies のエクスポートとしては大きすぎます。代わりにブラウザーからインポートしてください。
+  write_failed: ログインを保存できませんでした。ディスクの空き容量を確認してもう一度お試しください。
+  file_unreadable: そのファイルを開く、または読み取ることができませんでした。ファイルが存在し、開けることを確認してもう一度お試しください。
+  sign_in_hint: このバージョンはアプリ内で Google にログインできません。ログインが必要な動画をダウンロードするにはブラウザーからログインをインポートしてください。アプリ内でログインした状態で閲覧するには Pro 版をお使いください。
+  open_login: ブラウザーで YouTube のログインページを開く
+  failed:
+    not_installed: このブラウザーのログインが見つかりませんでした。ブラウザーがインストールされ、YouTube にログインしていることを確認してください。
+    browser_running: このブラウザーはまだ実行中です。完全に終了してから、もう一度インポートしてください。
+    refused: システムがログインの読み取りを拒否しました。システム設定の「プライバシーとセキュリティ」で許可し（Safari の場合はフルディスクアクセスも必要です）、もう一度お試しください。
+    unknown: インポートが完了しませんでした。しばらくしてからもう一度お試しください。
+
+sidebar:
+  title: ダウンロード
+  collapse: 隠す
+  filter:
+    all: すべて
+    active: 実行中
+    done: 完了
+    failed: 失敗
+  clear_done: 完了したものを消去
+  open_folder: フォルダーを開く
+  empty:
+    all: まだ何もダウンロードされていません
+    active: ダウンロード中のものはありません
+    done: まだ完了したものはありません
+    failed: 失敗したものはありません
+  row:
+    start: 開始
+    pause: 一時停止
+    resume: 再開
+    retry: 再試行
+    play: 再生
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / 約 %{total}'
+    downloaded: '%{done} ダウンロード済み'
+    speed: '%{size}/秒'
+    fragments: 'パート %{index}/%{count}'
+    details: 詳細
+    details_note: '出力の最後の %{count} 行です。順序は時系列ではありません。'
+  menu:
+    open: 操作
+    close: 閉じる
+    play: 再生
+    open_folder: フォルダーを開く
+    copy_name: ファイル名をコピー
+    delete: 削除
+  delete:
+    question: 'このダウンロードを削除しますか？ %{name}'
+    file: ファイルも削除する
+    confirm: 削除
+
+shell:
+  new_tab: 新しいタブ
+  newtab:
+    recent: 最近の閲覧
+    more: さらに 2,000+ のサイト
+    headline: '%{name} · %{count} サイトの動画ダウンロード'
+    steps_title: まだダウンロードはありませんか？
+    step_open: '1. 動画のページを開く'
+    step_media: '2. ツールバーの「メディアリソース」を押す'
+    step_quality: '3. 画質を選んでダウンロード'
+  tab:
+    new: 新しいタブ
+    close: タブを閉じる
+  nav:
+    back: 戻る
+    forward: 進む
+    reload: 再読み込み
+  address:
+    placeholder: 検索またはアドレスを入力
+  downloads:
+    count: 'ダウンロード: %{count}'
+  theme:
+    to_dark: ダークモードに切り替え
+    to_light: ライトモードに切り替え
+  menu:
+    file: ファイル
+    new_tab: 新しいタブ
+    close_tab: タブを閉じる
+    view: 表示
+    focus_address: アドレスにフォーカス
+  media:
+    idle: メディア
+    hub: メディアリソース
+    download: ダウンロード
+    pro: Pro
+    disabled: メディアなし
+
+player:
+  unsupported:
+    mac: QuickTime は %{format} を再生できません。Finder から別のプレイヤー（VLC など）で再生するか、Pro 版を入手して変換してください。
+    win: Windows のプレイヤーは %{format} に対応していない可能性があります。エクスプローラーから別のプレイヤー（VLC など）で再生するか、Pro 版を入手して変換してください。
+    linux: '%{format} に対応したプレイヤー（VLC など）が必要です。'
+
+update:
+  available: バージョン %{version} があります。設定で更新できます。
+  dismiss: 了解
+
+notice:
+  title: はじめる前に
+  rights: 保存する権利のあるものだけをダウンロードし、各サイトの利用規約とお住まいの地域の法律に従ってください。
+  transcode: このアプリは動画を変換しません。ファイルは元の形式のまま保存されます。
+  privacy: このアプリの背後にサーバーはなく、あなたのデータをアップロードすることもありません。
+  sites: 無料ダウンロードは YouTube、TikTok、X（Twitter）の 720p までに対応しています。Pro 版ではさらに多くのサイトと高解像度に対応します。
+  agree: 同意する

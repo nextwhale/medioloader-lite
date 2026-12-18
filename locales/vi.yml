@@ -1,0 +1,264 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: OK
+  cancel: Hủy
+
+components:
+  resolver: Bộ phân giải media
+  engine: Bộ máy script
+  muxer: Công cụ ghép media
+
+panel:
+  title: Dò tìm media
+  auto: Tự động
+  detecting: Đang phát hiện…
+  rescan: Quét lại
+  download: Tải xuống
+  audio: Chỉ âm thanh
+  merge: Track âm thanh được ghép vào
+  empty: Không có media nào có thể tải xuống trên trang này
+  update_library: Cập nhật thư viện media
+  import_account: Nhập đăng nhập
+  get_pro: Tải MedioLoader Pro
+
+promo:
+  cta: Tải MedioLoader Pro miễn phí
+  title: Trang này có video
+  detected: Tìm thấy %{count} địa chỉ media trên trang này
+  detected_many: Tìm thấy nhiều địa chỉ media trên trang này
+  line: Video trên trang này tải xuống miễn phí với %{pro} Pro.
+  sub: Pro dò tìm và tải hàng loạt m3u8 / mp4 trên %{sites}+ trang.
+  batch:
+    line: Muốn tải cả một kênh hoặc bộ sưu tập cùng lúc?
+    sub: '%{pro} Pro tải hàng loạt kênh, playlist và bộ sưu tập.'
+
+pro:
+  prompt:
+    title: Chỉ phiên bản Pro mới hỗ trợ việc này
+    resolution: Tải xuống ở độ phân giải này cần MedioLoader Pro. Tải ngay?
+    site: Tải xuống từ trang này cần MedioLoader Pro. Tải ngay?
+
+error:
+  network: Sự cố mạng, hãy kiểm tra kết nối và thử lại.
+  needs_login: Video này cần bạn đăng nhập.
+  site_login_required: Trang web hoặc trang này cần bạn đăng nhập.
+  lib_outdated: Thư viện media đã lỗi thời, hãy cập nhật rồi thử lại.
+  unknown: Đã xảy ra lỗi, hãy thử lại.
+
+settings:
+  title: Cài đặt
+  close: Đóng
+  nav:
+    appearance: Giao diện
+    downloads: Tải xuống
+    detection: Phát hiện
+    components: Thành phần
+    storage: Lưu trữ
+    about: Giới thiệu
+  appearance:
+    theme: Chủ đề
+    theme_system: Theo hệ thống
+    theme_light: Sáng
+    theme_dark: Tối
+    language: Ngôn ngữ
+    language_system: Theo hệ thống
+    language_en: English
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
+  downloads:
+    folder: Thư mục tải xuống
+    fixed_note: Các tệp đã tải xuống được lưu tại đây.
+    open: Mở thư mục
+    open_failed: Không thể mở thư mục đó. Vui lòng thử lại.
+    engine: Công cụ tìm kiếm trên thanh địa chỉ
+  detection:
+    auto: Tự động phát hiện media
+    auto_note: Khi bật, các trang được phát hiện ngay khi mở và bảng có thể tự hiện ra. Khi tắt, không có gì được phát hiện cho đến khi bạn nhấn Tài nguyên media; khi đó bảng sẽ phát hiện theo yêu cầu.
+  components:
+    channel: Kênh cập nhật
+    channel_nightly: Nightly
+    channel_stable: Ổn định
+    check: Kiểm tra cập nhật
+    download: Tải bản cập nhật
+    versions: 'Đã cài %{local} → mới nhất %{latest}'
+    never_checked: Chưa kiểm tra
+    update_available: Đã có phiên bản mới hơn.
+    up_to_date: Bản này đã là mới nhất.
+    no_asset: Chưa có bản phát hành cho nền tảng này.
+    check_failed: Không thể truy cập trang phát hành. Vẫn hiển thị kết quả lần trước.
+    hash_missing: Bản phát hành này không có mã kiểm tra cho tệp, nên không thể xác minh và sẽ không được cài đặt.
+    last_checked: 'Kiểm tra lần cuối: %{time}'
+    downloading: Đang tải xuống…
+    installed: Đã cập nhật.
+    note: Thành phần chỉ được tải xuống khi bạn nhấn Tải bản cập nhật; không có gì được tải ngầm.
+    stopped:
+      no_update: Không có bản cập nhật để tải xuống.
+      unverifiable: Bản phát hành này không có mã kiểm tra cho tệp, nên không được cài đặt.
+      download: Tải xuống chưa hoàn tất. Vui lòng thử lại.
+      bad_sha: Tệp đã tải xuống không khớp mã kiểm tra. Tệp đã bị xóa và phiên bản hiện tại của bạn được giữ nguyên.
+      smoke: Bản dựng mới không chạy được, nên không được cài đặt. Phiên bản hiện tại của bạn được giữ nguyên.
+      write: Không thể cài đặt bản cập nhật. Hãy kiểm tra dung lượng đĩa trống và thử lại.
+      restart: Bản cập nhật đã sẵn sàng và sẽ được dùng sau khi bạn khởi động lại ứng dụng.
+  storage:
+    usage: 'Đang dùng %{size}'
+    clear: Giải phóng dung lượng
+    note: Thao tác này chỉ giải phóng dung lượng đĩa. Nó không xóa thông tin đăng nhập hay dữ liệu web của bạn.
+    done: 'Đã dọn dẹp %{size}'
+    failed: Không thể dọn dẹp ngay bây giờ. Vui lòng thử lại.
+  about:
+    version: 'Phiên bản %{version}'
+    check: Kiểm tra cập nhật
+    licenses: Xem giấy phép
+    licenses_back: Quay lại
+    licenses_missing: Không thể mở các tệp giấy phép. Thay vào đó sẽ mở thư mục ứng dụng.
+    pro: Tìm hiểu về MedioLoader Pro
+    checking: Đang kiểm tra…
+    available: 'Đã có phiên bản mới hơn %{version}.'
+    update_not_published: Chưa có bản cập nhật nào được phát hành cho máy này.
+    up_to_date: Bạn đang dùng phiên bản mới nhất.
+    download: Tải bản cập nhật
+    downloading: 'Đang tải bản cập nhật… %{percent}%'
+    ready: 'Đã tải xuống phiên bản %{version}. Khởi động lại để cài đặt.'
+    restart: Khởi động lại để cài đặt
+    install_on_quit: Cài đặt khi thoát
+    open_release: Mở trang phát hành
+    download_failed: Bản cập nhật không tải xuống được. Hãy kiểm tra kết nối và thử lại.
+    blocked:
+      not_packaged: Bản này là bản dựng phát triển, nên không thể tự cập nhật.
+      downloads: Bản này đang chạy từ thư mục Tải xuống hoặc Màn hình chính. Hãy chuyển nó vào Applications để cập nhật tại chỗ, hoặc mở trang phát hành.
+      disk_image: Bản này đang chạy từ một ảnh đĩa đã gắn kết. Hãy sao chép nó vào Applications để cập nhật tại chỗ, hoặc mở trang phát hành.
+      outside: Bản này không nằm trong thư mục Applications, nên không thể tự cập nhật. Hãy chuyển nó vào Applications, hoặc mở trang phát hành.
+      read_only: Thư mục của bản này là chỉ đọc, nên nó không thể tự cập nhật. Hãy mở trang phát hành thay thế.
+      no_installation: Bản này không thể tự cập nhật. Hãy mở trang phát hành thay thế.
+
+account:
+  title: Đăng nhập
+  browser: Trình duyệt
+  import: Nhập đăng nhập
+  importing: Đang nhập…
+  imported: 'Đã nhập %{count} cookie lúc %{time}'
+  manual: Nhập tệp cookies.txt…
+  manual_hint: Nếu nhập từ trình duyệt thất bại, hãy xuất cookies.txt từ trình duyệt và chọn tệp đó tại đây.
+  quit_hint: Phải thoát hoàn toàn trình duyệt trước khi có thể đọc thông tin đăng nhập của nó.
+  clear: Xóa đăng nhập
+  cleared: Đã xóa đăng nhập
+  clear_failed: Không thể xóa thông tin đăng nhập. Hãy kiểm tra rằng ứng dụng có thể ghi vào thư mục dữ liệu của nó và thử lại.
+  empty: Không có thông tin đăng nhập YouTube hay Google trong tệp đó.
+  bad_row: 'Tệp đó không phải bản xuất cookie của trình duyệt: dòng %{row} không hợp lệ.'
+  too_large: Tệp đó quá lớn để là bản xuất cookie. Hãy nhập từ trình duyệt thay thế.
+  write_failed: Không thể lưu thông tin đăng nhập. Hãy kiểm tra dung lượng đĩa trống và thử lại.
+  file_unreadable: Không thể mở hoặc đọc tệp đó. Hãy kiểm tra rằng tệp tồn tại và có thể mở được, rồi thử lại.
+  sign_in_hint: Phiên bản này không thể đăng nhập Google trong ứng dụng. Để tải video cần đăng nhập, hãy nhập từ trình duyệt; để duyệt ở trạng thái đã đăng nhập trong ứng dụng, hãy dùng phiên bản Pro.
+  open_login: Mở trang đăng nhập YouTube trong trình duyệt
+  failed:
+    not_installed: Không tìm thấy thông tin đăng nhập cho trình duyệt này. Hãy kiểm tra rằng nó đã được cài đặt và đã đăng nhập YouTube.
+    browser_running: Trình duyệt này vẫn đang chạy. Hãy thoát hoàn toàn rồi nhập lại.
+    refused: Hệ thống từ chối đọc thông tin đăng nhập. Hãy cho phép trong Cài đặt hệ thống mục Quyền riêng tư & Bảo mật (Safari cũng cần Quyền truy cập toàn bộ ổ đĩa), rồi thử lại.
+    unknown: Quá trình nhập chưa hoàn tất. Vui lòng thử lại sau giây lát.
+
+sidebar:
+  title: Tải xuống
+  collapse: Ẩn
+  filter:
+    all: Tất cả
+    active: Đang hoạt động
+    done: Xong
+    failed: Thất bại
+  clear_done: Xóa mục đã xong
+  open_folder: Mở thư mục
+  empty:
+    all: Chưa tải xuống gì
+    active: Không có gì đang tải xuống
+    done: Chưa có gì hoàn tất
+    failed: Không có gì thất bại
+  row:
+    start: Bắt đầu
+    pause: Tạm dừng
+    resume: Tiếp tục
+    retry: Thử lại
+    play: Phát
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / khoảng %{total}'
+    downloaded: '%{done} đã tải xuống'
+    speed: '%{size}/s'
+    fragments: 'phần %{index}/%{count}'
+    details: Chi tiết
+    details_note: '%{count} dòng đầu ra cuối cùng. Thứ tự không phải là dòng thời gian.'
+  menu:
+    open: Tác vụ
+    close: Đóng
+    play: Phát
+    open_folder: Mở thư mục
+    copy_name: Sao chép tên tệp
+    delete: Xóa
+  delete:
+    question: 'Xóa mục tải xuống này? %{name}'
+    file: Xóa cả tệp
+    confirm: Xóa
+
+shell:
+  new_tab: Tab mới
+  newtab:
+    recent: Truy cập gần đây
+    more: Hơn 2.000 trang khác
+    headline: '%{name} · tải video từ %{count} trang'
+    steps_title: Chưa có tải xuống nào?
+    step_open: '1. Mở một trang video'
+    step_media: '2. Nhấn Tài nguyên media trên thanh công cụ'
+    step_quality: '3. Chọn chất lượng và tải xuống'
+  tab:
+    new: Tab mới
+    close: Đóng tab
+  nav:
+    back: Quay lại
+    forward: Tiến
+    reload: Tải lại
+  address:
+    placeholder: Tìm kiếm hoặc nhập địa chỉ
+  downloads:
+    count: 'Tải xuống: %{count}'
+  theme:
+    to_dark: Chuyển sang chế độ tối
+    to_light: Chuyển sang chế độ sáng
+  menu:
+    file: Tệp
+    new_tab: Tab mới
+    close_tab: Đóng tab
+    view: Xem
+    focus_address: Tập trung địa chỉ
+  media:
+    idle: Media
+    hub: Tài nguyên media
+    download: Tải xuống
+    pro: Pro
+    disabled: Không có media
+
+player:
+  unsupported:
+    mac: QuickTime không thể phát %{format}. Hãy phát từ Finder bằng trình phát khác (ví dụ VLC), hoặc dùng phiên bản Pro để chuyển đổi.
+    win: Trình phát trên Windows có thể không hỗ trợ %{format}. Hãy phát từ File Explorer bằng trình phát khác (ví dụ VLC), hoặc dùng phiên bản Pro để chuyển đổi.
+    linux: Bạn cần một trình phát hỗ trợ %{format} (ví dụ VLC).
+
+update:
+  available: Đã có phiên bản %{version}. Bạn có thể cập nhật trong Cài đặt.
+  dismiss: Đã hiểu
+
+notice:
+  title: Trước khi bắt đầu
+  rights: Chỉ tải xuống những gì bạn có quyền lưu, và tuân thủ điều khoản của từng trang cùng luật pháp địa phương.
+  transcode: Ứng dụng này không chuyển đổi video; tệp được lưu ở định dạng gốc.
+  privacy: Không có máy chủ nào đằng sau ứng dụng này, và nó không bao giờ tải dữ liệu của bạn lên.
+  sites: Tải xuống miễn phí bao gồm YouTube, TikTok và X (Twitter) tối đa 720p; phiên bản Pro bổ sung thêm nhiều trang và độ phân giải cao hơn.
+  agree: Tôi đồng ý

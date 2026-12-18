@@ -1,0 +1,264 @@
+_version: 1
+
+app:
+  name: MedioLoader Lite
+
+common:
+  ok: OK
+  cancel: Cancelar
+
+components:
+  resolver: Resolvedor de mídia
+  engine: Mecanismo de script
+  muxer: Ferramenta de multiplexação
+
+panel:
+  title: Rastreamento de mídia
+  auto: Automático
+  detecting: Detectando…
+  rescan: Escanear novamente
+  download: Baixar
+  audio: Apenas áudio
+  merge: A faixa de áudio é mesclada
+  empty: Nenhuma mídia para baixar nesta página
+  update_library: Atualizar a biblioteca de mídia
+  import_account: Importar login
+  get_pro: Obter o MedioLoader Pro
+
+promo:
+  cta: Baixe o MedioLoader Pro gratuitamente
+  title: Este site oferece vídeo
+  detected: Encontramos %{count} endereços de mídia nesta página
+  detected_many: Encontramos muitos endereços de mídia nesta página
+  line: Os vídeos deste site são baixados gratuitamente com o %{pro} Pro.
+  sub: O Pro rastreia e baixa em lote m3u8 / mp4 em mais de %{sites} sites.
+  batch:
+    line: Quer um canal ou uma coleção inteira de uma vez?
+    sub: 'O %{pro} Pro baixa em lote canais, playlists e coleções.'
+
+pro:
+  prompt:
+    title: Somente a versão Pro oferece isto
+    resolution: Downloads nesta resolução exigem o MedioLoader Pro. Baixar agora?
+    site: Downloads deste site exigem o MedioLoader Pro. Baixar agora?
+
+error:
+  network: Problema de rede. Verifique sua conexão e tente novamente.
+  needs_login: Este vídeo exige que você faça login.
+  site_login_required: Este site ou esta página exige que você faça login.
+  lib_outdated: A biblioteca de mídia está desatualizada. Atualize-a e tente novamente.
+  unknown: Algo deu errado. Tente novamente.
+
+settings:
+  title: Configurações
+  close: Fechar
+  nav:
+    appearance: Aparência
+    downloads: Downloads
+    detection: Detecção
+    components: Componentes
+    storage: Armazenamento
+    about: Sobre
+  appearance:
+    theme: Tema
+    theme_system: Seguir o sistema
+    theme_light: Claro
+    theme_dark: Escuro
+    language: Idioma
+    language_system: Seguir o sistema
+    language_en: English
+    language_zh: 简体中文
+    language_fr: Français
+    language_pt: Português
+    language_es: Español
+    language_ja: 日本語
+    language_ko: 한국어
+    language_ar: العربية
+    language_hi: हिन्दी
+    language_vi: Tiếng Việt
+    language_id: Bahasa Indonesia
+  downloads:
+    folder: Pasta de download
+    fixed_note: Os arquivos baixados são salvos aqui.
+    open: Abrir pasta
+    open_failed: Não foi possível abrir essa pasta. Tente novamente.
+    engine: Mecanismo de busca da barra de endereços
+  detection:
+    auto: Detectar mídia automaticamente
+    auto_note: Quando esta opção está ativada, as páginas são detectadas ao abrir e o painel pode aparecer sozinho. Quando está desativada, nada é detectado até você pressionar Recursos de mídia; o painel então detecta sob demanda.
+  components:
+    channel: Canal de atualização
+    channel_nightly: Nightly
+    channel_stable: Estável
+    check: Verificar atualizações
+    download: Baixar atualização
+    versions: 'Instalado %{local} → mais recente %{latest}'
+    never_checked: Ainda não verificado
+    update_available: Há uma versão mais recente disponível.
+    up_to_date: Esta versão está atualizada.
+    no_asset: Ainda não há versão para esta plataforma.
+    check_failed: Não foi possível acessar a página de versões. Mostrando o último resultado.
+    hash_missing: Esta versão não tem soma de verificação para o arquivo, então não pode ser verificada e não será instalada.
+    last_checked: 'Última verificação: %{time}'
+    downloading: Baixando…
+    installed: Atualizado.
+    note: Um componente só é baixado quando você pressiona Baixar atualização; nada é buscado em segundo plano.
+    stopped:
+      no_update: Não há atualização para baixar.
+      unverifiable: Esta versão não tem soma de verificação para o arquivo, então não foi instalada.
+      download: O download não terminou. Tente novamente.
+      bad_sha: O arquivo baixado não correspondia à sua soma de verificação. Ele foi excluído e sua versão atual foi mantida.
+      smoke: A nova compilação não foi executada, então não foi instalada. Sua versão atual foi mantida.
+      write: Não foi possível instalar a atualização. Verifique o espaço livre em disco e tente novamente.
+      restart: A atualização está pronta e será usada depois que você reiniciar o aplicativo.
+  storage:
+    usage: 'Usando atualmente %{size}'
+    clear: Liberar espaço
+    note: Isto só libera espaço em disco. Não limpa seus logins nem seus dados da web.
+    done: 'Liberamos %{size}'
+    failed: Não foi possível limpar agora. Tente novamente.
+  about:
+    version: 'Versão %{version}'
+    check: Verificar atualizações
+    licenses: Ver licenças
+    licenses_back: Voltar
+    licenses_missing: Não foi possível abrir os arquivos de licença. Abrindo a pasta do aplicativo.
+    pro: Saiba mais sobre o MedioLoader Pro
+    checking: Verificando…
+    available: 'Uma versão mais recente %{version} está disponível.'
+    update_not_published: Ainda não há atualização publicada para esta máquina.
+    up_to_date: Você está na versão mais recente.
+    download: Baixar atualização
+    downloading: 'Baixando atualização… %{percent}%'
+    ready: 'A versão %{version} foi baixada. Reinicie para instalá-la.'
+    restart: Reiniciar para instalar
+    install_on_quit: Instalar ao sair
+    open_release: Abrir a página de versões
+    download_failed: A atualização não foi baixada. Verifique sua conexão e tente novamente.
+    blocked:
+      not_packaged: Esta cópia é uma compilação de desenvolvimento, então não pode se atualizar sozinha.
+      downloads: Esta cópia está sendo executada a partir de Downloads ou da Área de Trabalho. Mova-a para Aplicativos para atualizar no local, ou abra a página de versões.
+      disk_image: Esta cópia está sendo executada a partir de uma imagem de disco montada. Copie-a para Aplicativos para atualizar no local, ou abra a página de versões.
+      outside: Esta cópia não está em uma pasta Aplicativos, então não pode se atualizar sozinha. Mova-a para Aplicativos, ou abra a página de versões.
+      read_only: A pasta desta cópia é somente leitura, então ela não pode se atualizar sozinha. Abra a página de versões.
+      no_installation: Esta cópia não pode se atualizar sozinha. Abra a página de versões.
+
+account:
+  title: Login
+  browser: Navegador
+  import: Importar login
+  importing: Importando…
+  imported: '%{count} cookies importados em %{time}'
+  manual: Importar um arquivo cookies.txt…
+  manual_hint: Se a importação do navegador falhar, exporte cookies.txt dele e escolha esse arquivo aqui.
+  quit_hint: O navegador precisa estar totalmente fechado antes que seu login possa ser lido.
+  clear: Limpar login
+  cleared: Login limpo
+  clear_failed: Não foi possível remover o login. Verifique se o aplicativo pode gravar na pasta de dados e tente novamente.
+  empty: Não há login do YouTube ou do Google nesse arquivo.
+  bad_row: 'Esse arquivo não é uma exportação de cookies do navegador: a linha %{row} está malformada.'
+  too_large: Esse arquivo é grande demais para ser uma exportação de cookies. Importe do navegador.
+  write_failed: Não foi possível salvar o login. Verifique o espaço livre em disco e tente novamente.
+  file_unreadable: Não foi possível abrir ou ler esse arquivo. Verifique se ele existe e pode ser aberto, depois tente novamente.
+  sign_in_hint: Esta versão não consegue fazer login no Google dentro do aplicativo. Para baixar vídeos que exigem login, importe-o do seu navegador; para navegar conectado dentro do aplicativo, use a versão Pro.
+  open_login: Abrir o login do YouTube no seu navegador
+  failed:
+    not_installed: Não foi possível encontrar um login para este navegador. Verifique se ele está instalado e conectado ao YouTube.
+    browser_running: Este navegador ainda está em execução. Feche-o completamente e importe novamente.
+    refused: O sistema recusou a leitura do login. Permita-o em Ajustes do Sistema > Privacidade e Segurança (o Safari também precisa de Acesso Total ao Disco) e tente novamente.
+    unknown: A importação não terminou. Tente novamente em instantes.
+
+sidebar:
+  title: Downloads
+  collapse: Ocultar
+  filter:
+    all: Todos
+    active: Ativos
+    done: Concluídos
+    failed: Com falha
+  clear_done: Limpar concluídos
+  open_folder: Abrir pasta
+  empty:
+    all: Nada baixado ainda
+    active: Nada sendo baixado
+    done: Nada concluído ainda
+    failed: Nada falhou
+  row:
+    start: Iniciar
+    pause: Pausar
+    resume: Retomar
+    retry: Tentar novamente
+    play: Reproduzir
+    of: '%{done} / %{total}'
+    of_approx: '%{done} / cerca de %{total}'
+    downloaded: '%{done} baixados'
+    speed: '%{size}/s'
+    fragments: 'parte %{index}/%{count}'
+    details: Detalhes
+    details_note: 'As últimas %{count} linhas de saída. A ordem não é uma linha do tempo.'
+  menu:
+    open: Ações
+    close: Fechar
+    play: Reproduzir
+    open_folder: Abrir pasta
+    copy_name: Copiar nome do arquivo
+    delete: Excluir
+  delete:
+    question: 'Excluir este download? %{name}'
+    file: Excluir também o arquivo
+    confirm: Excluir
+
+shell:
+  new_tab: Nova aba
+  newtab:
+    recent: Visitas recentes
+    more: Mais de 2.000 sites
+    headline: '%{name} · downloads de vídeo de %{count} sites'
+    steps_title: Ainda não baixou nada?
+    step_open: '1. Abra uma página de vídeo'
+    step_media: '2. Pressione Recursos de mídia na barra de ferramentas'
+    step_quality: '3. Escolha uma qualidade e baixe'
+  tab:
+    new: Nova aba
+    close: Fechar aba
+  nav:
+    back: Voltar
+    forward: Avançar
+    reload: Recarregar
+  address:
+    placeholder: Pesquise ou digite um endereço
+  downloads:
+    count: 'Downloads: %{count}'
+  theme:
+    to_dark: Mudar para o modo escuro
+    to_light: Mudar para o modo claro
+  menu:
+    file: Arquivo
+    new_tab: Nova aba
+    close_tab: Fechar aba
+    view: Exibir
+    focus_address: Focar endereço
+  media:
+    idle: Mídia
+    hub: Recursos de mídia
+    download: Baixar
+    pro: Pro
+    disabled: Sem mídia
+
+player:
+  unsupported:
+    mac: O QuickTime não consegue reproduzir %{format}. Reproduza-o a partir do Finder em outro player (VLC, por exemplo), ou obtenha a versão Pro para convertê-lo.
+    win: O player do Windows pode não oferecer suporte a %{format}. Reproduza-o a partir do Explorador de Arquivos em outro player (VLC, por exemplo), ou obtenha a versão Pro para convertê-lo.
+    linux: Você precisa de um player que ofereça suporte a %{format} (VLC, por exemplo).
+
+update:
+  available: A versão %{version} está disponível. Você pode atualizá-la em Configurações.
+  dismiss: Entendi
+
+notice:
+  title: Antes de começar
+  rights: Baixe apenas o que você tem o direito de salvar e siga os termos de cada site e a lei local.
+  transcode: Este aplicativo não converte vídeo; os arquivos são salvos no formato original.
+  privacy: Não há nenhum servidor por trás deste aplicativo, e ele nunca envia seus dados.
+  sites: Os downloads gratuitos cobrem o YouTube, o TikTok e o X (Twitter) até 720p; a versão Pro adiciona mais sites e resoluções mais altas.
+  agree: Eu concordo

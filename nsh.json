@@ -10,7 +10,16 @@
   "appearance": "system",
   "locales": [
     "zh-CN",
-    "zh-Hans"
+    "zh-Hans",
+    "fr",
+    "pt",
+    "es",
+    "ja",
+    "ko",
+    "ar",
+    "hi",
+    "vi",
+    "id"
   ],
   "updater": {
     "github": "nextwhale/medioloader-lite",
